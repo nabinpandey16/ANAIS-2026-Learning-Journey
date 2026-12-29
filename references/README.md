@@ -12,6 +12,7 @@ Some resources for exploring the topics covered in ANAIS 2026 in more depth.
 
 - Yipeng Liu — Tensor Computing for Machine Learning
 - Ashutosh Modi — LLM Alignment
+- Mar Gonzàlez I Català — Interpretability of LLMs
 
 ## Foundations
 - Deisenroth, Faisal and Ong (2020), [Mathematics for Machine Learning](https://mml-book.github.io/).
@@ -41,6 +42,21 @@ Some resources for exploring the topics covered in ANAIS 2026 in more depth.
 - Ahmadian et al. (2024), [Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs](https://arxiv.org/abs/2402.14740).
 - Shao et al. (2024), [DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](https://arxiv.org/abs/2402.03300) (GRPO).
 - Zheng et al. (2025), [Group Sequence Policy Optimization](https://arxiv.org/abs/2507.18071).
+
+## LLM interpretability
+
+- Ribeiro, Singh and Guestrin (2016), [Why Should I Trust You? Explaining the Predictions of Any Classifier](https://arxiv.org/abs/1602.04938).
+- Jain and Wallace (2019), [Attention is not Explanation](https://arxiv.org/abs/1902.10186).
+- Alain and Bengio (2016), [Understanding intermediate layers using linear classifier probes](https://arxiv.org/abs/1610.01644).
+- Meng et al. (2022), [Locating and Editing Factual Associations in GPT](https://arxiv.org/abs/2202.05262).
+- Elhage et al. (2022), [Toy Models of Superposition](https://transformer-circuits.pub/2022/toy_model/index.html).
+- Cunningham et al. (2023), [Sparse Autoencoders Find Highly Interpretable Features in Language Models](https://arxiv.org/abs/2309.08600).
+- Turner et al. (2023), [Steering Language Models With Activation Engineering](https://arxiv.org/abs/2308.10248).
+- Gonzàlez I Català et al. (2026), [Answer-Distribution Trajectories: A Stochastic-Dynamics View of LLM Reasoning](https://arxiv.org/abs/2609.09030).
+- Olsson et al. (2022), [In-context Learning and Induction Heads](https://arxiv.org/abs/2209.11895).
+- nostalgebraist (2020), [Interpreting GPT: the logit lens](https://www.greaterwrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens).
+- Anthropic (2024), [Golden Gate Claude](https://www.anthropic.com/research/golden-gate-claude).
+- Baker et al. (2025), [Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation](https://arxiv.org/abs/2503.11926).
 
 ## Physics curriculum
 
