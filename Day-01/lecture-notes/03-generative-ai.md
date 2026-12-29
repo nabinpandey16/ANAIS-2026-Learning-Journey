@@ -1,145 +1,170 @@
-# Lecture 3 — Generative AI: how it works and how to govern it
+# Day 1 — Generative AI: How It Works and How to Govern It
 
-**28 December 2026 | Dr. Zhang Jiehuang**
+**28 December 2026 | ANAIS 2026**  
+**Nabin Pandey | B.Sc. Physics**
 
-*Notes by Nabin Pandey, based on my handwritten notes and lecture deck. Equations, examples and experiments are independent study extensions.*
+Lecture by Dr. Zhang Jiehuang.
 
-## 1. Model a distribution, not just a label
+These notes explain the basic mathematics of generative models and some issues with using AI. I connect the concepts to scientific data using hypothetical examples.
 
-A discriminative model learns a decision boundary or conditional probability $p(y\mid x)$. A generative model learns a data distribution, such as $p_\theta(x)$ or $p_\theta(x\mid c)$ conditional on a prompt or class $c$ (generative classifiers can model $p(x,y)$). Sampling yields new examples.
+## 1. What is a generative model?
 
-Imagine an idealized dataset of temperatures with a Gaussian distribution. Estimate its mean and variance and draw new values: a basic generative model. However, a single Gaussian cannot represent every distribution or complex dependence.
+A discriminative model predicts an output from an input, e.g. $p(y\mid x)$. A generative model tries to learn how data are distributed, e.g. $p_\theta(x)$ or $p_\theta(x\mid c)$ where $c$ is a condition or prompt.
 
-For independent data, one fitting objective is maximum likelihood:
+For example, suppose I know the mean and standard deviation of an idealized set of temperature measurements. I could generate more values by sampling from a Gaussian distribution. However, that does not mean the generated temperatures are real measurements or even follow real atmospheric dynamics.
+
+For independent observations, one way to learn a distribution is maximum likelihood:
 
 $$\theta^*=\arg\max_\theta\sum_{i=1}^n\log p_\theta(x_i).$$
 
-This requires a tractable likelihood or approximation; GANs do not train by directly evaluating this expression.
+Not every generative model has a likelihood that can be directly calculated.
 
-Generation often involves trade-offs between sample quality, diversity and speed. They are tendencies, not fixed laws.
+## 2. Main types
 
-## 2. Four families
-
-| Family | Idea | Possible limitation |
+| Model | Basic idea | Limitation |
 | --- | --- | --- |
-| VAE | Encode latent distributions and decode sampled codes | Smooth reconstructions with simple likelihoods |
-| GAN | Generator competes with discriminator | Mode collapse and unstable training |
-| Diffusion | Learn to reverse gradual corruption | Many sampling iterations |
-| Autoregressive | Predict the next element conditioned on previous elements | Sequential sampling can be slow; likelihood is not truth |
+| VAE | Learn a latent distribution and decode it | May give smooth outputs |
+| GAN | Generator and discriminator compete | Can miss some patterns |
+| Diffusion | Add noise, then learn to reverse it | Sampling may take many steps |
+| Autoregressive | Predict the next element | Sequential generation can be slow |
 
-## 3. Variational autoencoders
+## 3. Variational autoencoders (VAE)
 
-A VAE models a latent variable $z$ drawn from a prior, usually $p(z)=\mathcal N(0,I)$. Decoder defines $p_\theta(x\mid z)$; encoder approximates posterior $q_\phi(z\mid x)$. Marginal $p_\theta(x)=\int p_\theta(x\mid z)p(z)\,dz$ is often intractable.
+A normal autoencoder maps data to a code. A VAE uses a latent variable with a probability distribution.
 
-The evidence lower bound (ELBO) follows from Jensen's inequality (for an appropriate approximate posterior with support covering the model):
+Usually the prior is $p(z)=\mathcal N(0,I)$. The decoder gives $p_\theta(x\mid z)$ and the encoder gives an approximation to the posterior, $q_\phi(z\mid x)$.
 
-$$\log p_\theta(x)=\log\mathbb E_{q_\phi(z\mid x)}\left[\frac{p_\theta(x\mid z)p(z)}{q_\phi(z\mid x)}\right]$$
+The data likelihood is
 
-$$\ge\mathbb E_q[\log p_\theta(x\mid z)]-D_{\rm KL}(q_\phi(z\mid x)\Vert p(z)).$$
+$$p_\theta(x)=\int p_\theta(x\mid z)p(z)\,dz.$$
 
-Maximize the bound or minimize its negative. The reconstruction term rewards explaining observations, while Kullback–Leibler divergence encourages the approximate posterior to resemble the prior.
+This integral can be difficult to calculate directly. Using Jensen's inequality gives a lower bound (ELBO), under suitable support conditions:
 
-For posterior $\mathcal N(\mu,\sigma^2)$ and standard normal prior,
+$$\log p_\theta(x)\geq \mathbb E_q[\log p_\theta(x\mid z)]-D_{KL}(q_\phi(z\mid x)\Vert p(z)).$$
 
-$$D_{\rm KL}=\frac12(\mu^2+\sigma^2-1-\log\sigma^2).$$
+The first term is about reconstructing the data. The second term keeps the learned distribution close to the prior.
 
-For $\mu=1,\sigma^2=1$, KL is 0.5 nats; for $\mu=0,\sigma^2=1$ it is zero. The reparameterization $z=\mu+\sigma\epsilon$, $\epsilon\sim\mathcal N(0,1)$ supports gradients through encoder parameters. For generation, draw from prior and decode.
+For a Gaussian $\mathcal N(\mu,\sigma^2)$ and standard normal prior, the KL divergence is
 
-## 4. GANs
+$$D_{KL}=\frac12(\mu^2+\sigma^2-1-\log\sigma^2).$$
 
-Generator $G$ maps random latent vector $z$ into a sample. Discriminator $D$ estimates whether its input is real rather than generated. In the original GAN formulation,
+If $\mu=0$ and $\sigma=1$, KL is zero. For $\mu=1$ and $\sigma=1$, it is 0.5 nats.
 
-$$\min_G\max_D\; \mathbb E_{x\sim p_{\rm data}}[\log D(x)]
-+\mathbb E_{z\sim p_z}[\log(1-D(G(z)))].$$
+To make sampling differentiable through the encoder parameters, use
 
-The discriminator maximizes this expression; the generator tries to fool it. Practical training often uses non-saturating generator loss $-\mathbb E_z\log D(G(z))$. A GAN can produce realistic samples while missing modes; visual quality does not prove diversity.
+$$z=\mu+\sigma\epsilon,\quad \epsilon\sim\mathcal N(0,1).$$
+
+This is the reparameterization trick. For generation, sample from the prior and use the decoder.
+
+## 4. Generative adversarial networks (GANs)
+
+There are two networks:
+
+- Generator $G$: takes random input $z$ and generates a sample.
+- Discriminator $D$: tries to decide whether a sample is real or generated.
+
+The original objective is
+
+$$\min_G\max_D\left[\mathbb E_{x\sim p_{data}}\log D(x)+\mathbb E_{z\sim p_z}\log(1-D(G(z)))\right].$$
+
+The discriminator tries to maximize the objective. The generator tries to fool the discriminator; in practice it often minimizes $-\mathbb E_z\log D(G(z))$.
+
+A GAN may generate very realistic-looking samples but only a few types of them. This is called mode collapse. For example, synthetic weather data might show only common conditions and miss extremes.
 
 ## 5. Diffusion models
 
-A forward process deliberately corrupts data. A model learns a reverse process.
+The forward process slowly adds random noise:
 
-$$x_t=\sqrt{\alpha_t}x_{t-1}+\sqrt{1-\alpha_t}\,\epsilon_t,$$
+$$x_t=\sqrt{\alpha_t}x_{t-1}+\sqrt{1-\alpha_t}\epsilon_t,$$
 
-where $\alpha_t=1-\beta_t$, $0<\beta_t<1$, and independent $\epsilon_t\sim\mathcal N(0,I)$. Write $\bar\alpha_t=\prod_{s=1}^t\alpha_s$. Combining successive independent Gaussian noise terms yields
+where $\alpha_t=1-\beta_t$ and $\epsilon_t\sim\mathcal N(0,I)$ independently at each step.
 
-$$x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\,\epsilon.$$
+Let $\bar\alpha_t=\prod_{s=1}^{t}\alpha_s$. Then
 
-For $x_0=2,\bar\alpha_t=0.25,\epsilon=-1$, $x_t=1-\sqrt{0.75}\approx0.134$.
+$$x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon.$$
 
-A common objective trains a network $\epsilon_\theta$ to predict noise:
+So if $\bar\alpha_t$ becomes close to 0, the original structure mostly disappears.
+
+A common training objective is to predict the added noise:
 
 $$L=\mathbb E_{x_0,t,\epsilon}\|\epsilon-\epsilon_\theta(x_t,t)\|_2^2.$$
 
-Generation starts from noise and progressively produces a sample using learned predictions and a sampling schedule. The reverse process is generally stochastic. A forward-noising demonstration alone does not train a diffusion model.
+During generation, the learned reverse process starts with noise and gradually creates a sample.
 
-The name relates to stochastic processes, but AI diffusion is not literally the heat equation for every image. Physical diffusion describes physical quantities with units; generative diffusion has a deliberately designed corruption process.
+This has a connection to stochastic processes in physics, but the noise added in an AI diffusion model is not the same thing as heat physically diffusing through material. In the notebook I only simulate forward noising, not the learned reverse process.
 
-![Gradual Gaussian corruption of synthetic data](../figures/generative_diffusion.png)
+![Forward noising of a synthetic field](../figures/generative_diffusion.png)
 
 ## 6. Autoregressive models and LLMs
 
-The probability chain rule gives
+Using the chain rule of probability,
 
-$$p(x_1,\ldots,x_T)=\prod_{t=1}^T p(x_t\mid x_1,\ldots,x_{t-1}).$$
+$$p(x_1,\ldots,x_T)=\prod_{t=1}^Tp(x_t\mid x_1,\ldots,x_{t-1}).$$
 
-Elements may be tokens, including subwords or punctuation rather than complete words. If three successive conditional token probabilities are $0.5,0.4,0.2$, joint probability is 0.04.
+An autoregressive language model predicts the next token from earlier tokens. Tokens can be pieces of words, not just full words.
 
-Autoregressive LLMs calculate vocabulary logits, apply softmax and train to minimize negative log-probability of correct next tokens. At inference they may select the highest-probability token or sample; temperature alters the distribution.
+For three conditional probabilities $0.5,0.4,0.2$, the joint probability is $0.5\times0.4\times0.2=0.04$. A model produces logits and uses softmax to obtain token probabilities. During inference it can pick the most probable token or sample from the distribution.
 
 ### Attention
 
-Given token embeddings $X$, learn projection matrices $W_Q,W_K,W_V$. Then $Q=XW_Q,K=XW_K,V=XW_V$. Scaled dot-product attention is
+Attention allows one token to use information from other tokens. Start with embeddings $X$:
+
+$$Q=XW_Q,\quad K=XW_K,\quad V=XW_V.$$
+
+The attention equation is
 
 $$\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^T}{\sqrt{d_k}}+M\right)V.$$
 
-$d_k$ is query/key dimension. Mask $M$ is zero for allowed positions and negative infinity for forbidden positions; causal masking blocks future tokens. Softmax is across keys for each query. Scaling helps control dot-product magnitudes.
+$Q$, $K$ and $V$ are query, key and value matrices, $d_k$ is the key dimension, and $M$ is a mask. A causal mask prevents a token from looking at future tokens.
 
-If two allowed scores are $[2,0]$, weights are about $[0.881,0.119]$. Values 3 and 7 give weighted output about 3.477. This is a toy calculation, not explanation of a trained model.
+If two scores are 2 and 0, softmax gives weights about $0.881$ and $0.119$. For values 3 and 7, the result is about $3.48$.
 
-Attention is not the full transformer: positional information, feed-forward layers, residual paths, normalization and multiple heads also matter. Attention weights are not a complete or necessarily faithful explanation of decisions.
+This is just a small example. A transformer also includes positional information, feed-forward layers, multiple heads, residual connections and normalization. Attention weights alone do not explain all of a model's decisions.
 
-### From pretrained model to assistant
+### Training an AI assistant
 
-The lecture describes a common three-stage workflow:
-1. Pretraining learns next-token prediction from large data collections.
-2. Instruction tuning trains on prompts and desired responses.
-3. Preference alignment uses feedback, e.g. reinforcement learning from human feedback (RLHF), or other preference optimization.
+The lecture discussed three common stages:
 
-Not every system follows exactly these stages. Predicting probable tokens does not guarantee factual reasoning or valid citations.
+1. Pretraining: learn next-token prediction.
+2. Instruction tuning: learn to respond to instructions.
+3. Preference alignment: use feedback to improve responses, for example RLHF.
+
+Different systems may use different methods. A likely answer is not necessarily a correct one.
 
 ## 7. Ethics and governance
 
-A model designed to produce plausible data can reflect biased patterns, generate unsupported claims or memorize sensitive information. None is solved by one technique.
+The same model that can generate useful text or data can give wrong information. Some problems and possible safeguards are:
 
-| Risk | Mechanism | Safeguard | Limit |
-| --- | --- | --- | --- |
-| Bias | Unequal representation or biased objectives | Subgroup audits, dataset review | Fairness definitions differ |
-| Hallucination | Plausibility is not truth | Retrieval, verify sources, uncertainty-aware design | Retrieved material or interpretation can be wrong |
-| Privacy | Training examples can be memorized | Minimize data, access control, privacy testing | Utility/privacy trade-offs |
-| Opacity | Distributed learned parameters | Interpretability, documentation, behavioral tests | Explanations may mislead |
-| Misuse | Cheap content generation | Access controls, provenance and monitoring | Controls can fail |
+| Problem | What can we do? |
+| --- | --- |
+| Bias | Check data representation and performance across groups |
+| Hallucination | Verify statements and references against sources |
+| Privacy | Avoid unnecessary sensitive data and restrict access |
+| Opacity | Document, test and examine model behavior |
+| Misuse | Apply appropriate access controls, monitoring and provenance |
 
-The lecture compares binding laws (EU), voluntary frameworks (Singapore) and national policies (Nepal). These are categories discussed in the deck, not an independently updated legal survey. Exact legal duties, dates and policy status change and should be checked against official texts.
+None of these steps guarantees that a system is safe or correct.
 
-Risk assessment, documentation, evaluation, human review and incident reporting should be part of a system's design, not afterthoughts.
+The lecture compared laws and policy approaches in the EU, Singapore and Nepal. These are examples from the deck, not an updated legal review. Exact laws and policies need to be checked using official sources.
 
-**Study extension:** In scientific research I would verify references, reproduce computations and test physical constraints. Generated rainfall may look realistic but violate non-negativity, continuity or conservation requirements. A citation may have a plausible title but not exist. In this repository all numerical demonstrations are explicitly synthetic and the code is checked.
+### Connection to scientific research
 
-## 8. Computational extension
+If I use AI in my thesis, I should check the equations, citations and calculations myself. A generated rainfall field could look real but violate physical constraints, such as non-negativity or a water balance. Similarly, a generated reference could have a convincing title without actually existing.
 
-[Notebook 03](../notebooks/03-generative-ai.ipynb) fits and samples a Gaussian model and compares it to a bimodal toy distribution, evaluates VAE KL, visualizes forward diffusion and calculates masked attention. No VAE, GAN, diffusion model or LLM is trained.
+Synthetic data can help me test code, but I cannot use it as a replacement for missing observations and call it a scientific result.
 
-## Key takeaways and practice
+## Python practice
 
-- Generative models approximate data distributions; samples need not be correct.
-- Different families use different training and sampling mechanisms.
-- LLM generation uses conditional token probabilities; attention provides context.
-- Responsible AI requires evaluation and oversight beyond predictive accuracy.
+[Notebook 03](../notebooks/03-generative-ai.ipynb)
 
-1. Why is a single Gaussian insufficient for some bimodal distributions?
-2. Calculate VAE KL divergence for $\mu=2,\sigma=1$.
-3. What happens as $\bar\alpha_t\to0$?
-4. Why is causal masking necessary for autoregressive training?
-5. How would you scientifically test a generated climate field?
+I fit one Gaussian to a synthetic two-peak distribution, calculate VAE KL divergence, simulate adding Gaussian noise and compute attention on small matrices. No VAE, GAN, diffusion model or language model is trained.
 
-Further reading: [original papers and textbooks](../../references/README.md). Lecture acknowledgment: Dr. Zhang Jiehuang.
+Questions to try:
+- Why can't one Gaussian represent every distribution?
+- What happens to the forward process as $\bar\alpha_t$ approaches zero?
+- What changes if I remove the causal attention mask?
+- How could I test whether generated climate data obey physical constraints?
+
+**Lecture reference:** Dr. Zhang Jiehuang, *Generative AI: How It Works and How to Govern It*, ANAIS 2026, 28 December 2026. See [further reading](../../references/README.md).
+
+Independent notes and Python examples prepared with AI assistance. Original slides are not included.
