@@ -1,6 +1,6 @@
-"""Execute each notebook's Python cells in an isolated Python process.
-This tests standard Python code and generated figures without requiring Jupyter.
-No notebook output is embedded. For UI verification, open in Colab/Jupyter.
+"""Run the Day 1 notebooks from Python and save their figures.
+
+You can also open them in Jupyter or Google Colab.
 """
 from pathlib import Path
 import json, os, subprocess, sys, tempfile
