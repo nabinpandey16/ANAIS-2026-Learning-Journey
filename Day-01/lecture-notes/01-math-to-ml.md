@@ -200,6 +200,4 @@ Questions to try:
 - Why should I not select the model using the test set?
 - What happens when I make the learning rate too large?
 
-**Lecture reference:** Sushant Gautam, *From Math to Machine Learning*, ANAIS 2026, 28 December 2026. Based on the lecture and my supplied notes. Further reading: [Mathematics for Machine Learning](https://mml-book.github.io/) and [Understanding Deep Learning](https://udlbook.github.io/udlbook/).
-
-Independent notes and Python examples prepared with AI assistance. Original slides are not included.
+**Lecture reference:** Sushant Gautam, *From Math to Machine Learning*, ANAIS 2026, 28 December 2026. Further reading: [Mathematics for Machine Learning](https://mml-book.github.io/) and [Understanding Deep Learning](https://udlbook.github.io/udlbook/).
