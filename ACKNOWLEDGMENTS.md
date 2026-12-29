@@ -10,6 +10,10 @@ Thank you to NAAMII for organizing ANAIS 2026 and to the lecturers for sharing t
 
 Thanks also to the creators of Stanford CS231n and NYU Deep Learning, resources credited in Anirban Ray's lecture.
 
+## Day 2 (29 December 2026)
+
+- Prof. Yipeng Liu — Tensor Computing for Machine Learning.
+
 These are my independent study notes, not official ANAIS course materials. I used ChatGPT to help organize the notes and develop Python examples.
 
 — Nabin Pandey
