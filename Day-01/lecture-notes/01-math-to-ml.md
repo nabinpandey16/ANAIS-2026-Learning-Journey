@@ -11,17 +11,23 @@ These are my notes on the mathematics behind machine learning. I use small examp
 
 A feature is simply a quantity we give to a model. For example, to predict air temperature, I could use humidity, wind speed and pressure. I can write the input as a vector:
 
-$$\mathbf x=(x_1,x_2,\ldots,x_d)^T$$
+$$
+\mathbf x=(x_1,x_2,\ldots,x_d)^T
+$$
 
 A simple linear model gives
 
-$$\hat y=\mathbf w^T\mathbf x+b=\sum_{j=1}^dw_jx_j+b.$$
+$$
+\hat y=\mathbf w^T\mathbf x+b=\sum_{j=1}^dw_jx_j+b.
+$$
 
 Here $w_j$ is the weight of each feature and $b$ is the bias. Suppose a toy heating model has $x=(3,10)$, $w=(2,0.5)$ and $b=12$. The predicted temperature is $2(3)+0.5(10)+12=23$ °C. This is only an invented example.
 
 If I have $n$ samples with $d$ features, I can store them in a matrix $X$ of shape $(n,d)$. Then
 
-$$\hat{\mathbf y}=X\mathbf w+b\mathbf 1_n.$$
+$$
+\hat{\mathbf y}=X\mathbf w+b\mathbf 1_n.
+$$
 
 ```python
 import numpy as np
@@ -37,33 +43,45 @@ The result is a prediction for every row. For images, we can also use arrays, bu
 
 In physics, measurements are rarely exactly equal to the theoretical values. I can write an observation as
 
-$$Y=f(\mathbf x)+\epsilon$$
+$$
+Y=f(\mathbf x)+\epsilon
+$$
 
 where $\epsilon$ represents the unexplained part. A common assumption is Gaussian noise, $\epsilon\sim\mathcal N(0,\sigma^2)$:
 
-$$p(\epsilon)=\frac1{\sqrt{2\pi}\sigma}\exp\left(-\frac{\epsilon^2}{2\sigma^2}\right).$$
+$$
+p(\epsilon)=\frac1{\sqrt{2\pi}\sigma}\exp\left(-\frac{\epsilon^2}{2\sigma^2}\right).
+$$
 
 This assumption is useful but not always correct.
 
 If I repeat an independent measurement $n$ times, each with variance $\sigma^2$,
 
-$$\operatorname{Var}(\bar Y)=\frac{\sigma^2}{n},\qquad SE=\frac\sigma{\sqrt n}.$$
+$$
+\mathrm{Var}(\bar Y)=\frac{\sigma^2}{n},\qquad SE=\frac\sigma{\sqrt n}.
+$$
 
 For example, random uncertainty with SD 2 °C becomes a standard error of 0.2 °C for 100 independent readings. Averaging does not remove a systematic instrument error. This is also why thousands of correlated weather values should not automatically be treated as independent.
 
 ### Conditional probability and Bayes' rule
 
-$$P(A\mid B)=\frac{P(A\cap B)}{P(B)}$$
+$$
+P(A\mid B)=\frac{P(A\cap B)}{P(B)}
+$$
 
 Using this relation for both $A$ and $B$ gives
 
-$$P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}.$$
+$$
+P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}.
+$$
 
 $P(A)$ is the prior and $P(A\mid B)$ is the posterior.
 
 Imagine a hypothetical event occurs on 10% of days. A sensor gives an alarm on 80% of event days and 20% of non-event days. Then
 
-$$P(A\mid\text{alarm})=\frac{0.8(0.1)}{0.8(0.1)+0.2(0.9)}\approx0.308.$$
+$$
+P(A\mid\text{alarm})=\frac{0.8(0.1)}{0.8(0.1)+0.2(0.9)}\approx0.308.
+$$
 
 So an alarm does not mean there is an 80% chance of the event. The original frequency of the event matters.
 
@@ -73,11 +91,15 @@ Regression predicts a number, e.g. tomorrow's temperature. Classification predic
 
 Training means finding the parameters $\theta$ that reduce prediction error:
 
-$$\theta^*=\arg\min_\theta\frac1n\sum_{i=1}^n\ell(f_\theta(x_i),y_i).$$
+$$
+\theta^*=\arg\min_\theta\frac1n\sum_{i=1}^n\ell(f_\theta(x_i),y_i).
+$$
 
 Two common losses for regression are
 
-$$MSE=\frac1n\sum_i(y_i-\hat y_i)^2,\qquad MAE=\frac1n\sum_i|y_i-\hat y_i|.$$
+$$
+MSE=\frac1n\sum_i(y_i-\hat y_i)^2,\qquad MAE=\frac1n\sum_i|y_i-\hat y_i|.
+$$
 
 If actual values are $[5,8,10]$ and predictions are $[4,9,13]$, the errors are $[1,-1,-3]$. MAE is $5/3$ and MSE is $11/3$. MSE gives more weight to large errors. RMSE is the square root of MSE and has the same units as the original quantity.
 
@@ -87,15 +109,23 @@ For independent Gaussian errors with constant variance, maximizing the likelihoo
 
 Suppose I fit a line $\hat y=wx+b$. I can calculate the loss and its derivatives:
 
-$$L=\frac1n\sum_i(wx_i+b-y_i)^2,$$
+$$
+L=\frac1n\sum_i(wx_i+b-y_i)^2,
+$$
 
-$$\frac{\partial L}{\partial w}=\frac2n\sum_i(wx_i+b-y_i)x_i,$$
+$$
+\frac{\partial L}{\partial w}=\frac2n\sum_i(wx_i+b-y_i)x_i,
+$$
 
-$$\frac{\partial L}{\partial b}=\frac2n\sum_i(wx_i+b-y_i).$$
+$$
+\frac{\partial L}{\partial b}=\frac2n\sum_i(wx_i+b-y_i).
+$$
 
 Gradient descent updates the parameters in the direction that reduces the loss:
 
-$$\theta_{t+1}=\theta_t-\eta\nabla_\theta L.$$
+$$
+\theta_{t+1}=\theta_t-\eta\nabla_\theta L.
+$$
 
 Here $\eta$ is the learning rate. If it is too large, the parameters may jump past the minimum. If it is very small, training may be slow.
 
@@ -107,7 +137,9 @@ This reminds me of $F=-dU/dx$ in mechanics: both use a negative gradient, althou
 
 Rather than calculate the gradient using every sample, I can use a batch $B$:
 
-$$g_B=\frac1{|B|}\sum_{i\in B}\nabla_\theta\ell_i.$$
+$$
+g_B=\frac1{|B|}\sum_{i\in B}\nabla_\theta\ell_i.
+$$
 
 An epoch is normally one pass through all training samples. SGD uses individual samples in its strict meaning; mini-batch SGD is also commonly called SGD.
 
@@ -115,12 +147,19 @@ An epoch is normally one pass through all training samples. SGD uses individual 
 - RMSProp uses a running average of squared gradients to adjust the step.
 - Adam combines running averages of gradients and squared gradients:
 
-$$m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,$$
-$$v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2.$$
+$$
+m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,
+$$
+
+$$
+v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2.
+$$
 
 After bias correction, $\hat m_t=m_t/(1-\beta_1^t)$ and $\hat v_t=v_t/(1-\beta_2^t)$:
 
-$$\theta_{t+1}=\theta_t-\eta\frac{\hat m_t}{\sqrt{\hat v_t}+\varepsilon}.$$
+$$
+\theta_{t+1}=\theta_t-\eta\frac{\hat m_t}{\sqrt{\hat v_t}+\varepsilon}.
+$$
 
 The small $\varepsilon$ avoids division by zero. These operations are elementwise. No optimizer is always the best.
 
@@ -128,19 +167,25 @@ The small $\varepsilon$ avoids division by zero. These operations are elementwis
 
 A linear value $z=w^Tx+b$ can be any real number. The sigmoid maps it to a probability:
 
-$$p=\frac1{1+e^{-z}}.$$
+$$
+p=\frac1{1+e^{-z}}.
+$$
 
 For $z=2$, $p\approx0.881$. With a threshold of 0.5 this would be classified as positive.
 
 For a binary label $y$, the probability of the observed label is $p^y(1-p)^{1-y}$. Taking the negative logarithm gives binary cross-entropy:
 
-$$L=-[y\log p+(1-y)\log(1-p)].$$
+$$
+L=-[y\log p+(1-y)\log(1-p)].
+$$
 
 If $y=1$, a prediction of 0.9 has a much smaller loss than 0.1.
 
 For multiple mutually exclusive classes, use softmax:
 
-$$p_k=\frac{e^{z_k}}{\sum_j e^{z_j}},\qquad L=-\sum_k y_k\log p_k.$$
+$$
+p_k=\frac{e^{z_k}}{\sum_j e^{z_j}},\qquad L=-\sum_k y_k\log p_k.
+$$
 
 For logits $[2,1,0]$, the three probabilities are about $[0.665,0.245,0.090]$. Subtracting the largest logit before exponentiating avoids large numbers.
 
@@ -158,7 +203,9 @@ For my air-quality or climate research, I should normally use older observations
 
 Regularization adds a penalty to the loss:
 
-$$L_{reg}=L+\lambda R(\theta).$$
+$$
+L_{reg}=L+\lambda R(\theta).
+$$
 
 L2 uses $R=\sum_jw_j^2$ to shrink weights, while L1 uses $R=\sum_j|w_j|$ and can make some weights zero. Select $\lambda$ with validation, not the test data. Preprocessing should also be fitted on training data.
 
@@ -166,7 +213,9 @@ L2 uses $R=\sum_jw_j^2$ to shrink weights, while L1 uses $R=\sum_j|w_j|$ and can
 
 Two linear (affine) layers together are still one linear model:
 
-$$W_2(W_1x+b_1)+b_2=(W_2W_1)x+W_2b_1+b_2.$$
+$$
+W_2(W_1x+b_1)+b_2=(W_2W_1)x+W_2b_1+b_2.
+$$
 
 So we need a nonlinear activation between layers.
 
@@ -181,7 +230,9 @@ XOR is a small example of why nonlinearity matters. The labels are 1 for $(0,1)$
 
 A simple constructed solution is
 
-$$\hat y=\operatorname{ReLU}(x_1+x_2)-2\operatorname{ReLU}(x_1+x_2-1).$$
+$$
+\hat y=\mathrm{ReLU}(x_1+x_2)-2\mathrm{ReLU}(x_1+x_2-1).
+$$
 
 I can check all four inputs. In a learned network, backpropagation calculates derivatives and the optimizer uses them to update parameters.
 
