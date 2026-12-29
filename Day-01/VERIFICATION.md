@@ -1,40 +1,62 @@
-# Day 1 verification
+# Day 1 — Verification of rewritten notes
 
-## Scope
+Author approved the original Day 1 notes and the revised writing style on 29 December 2026. This revision is approved for publication.
 
-- Source inventory: three private slide decks (48, 200 and 31 pages respectively), 11 handwritten-note photos, supplied schedule. Deck text and representative page visuals were reviewed; no original files are included.
-- ML and generative notes follow the handwritten topic sequence. CV prioritizes transferable foundations; world models and architecture context are marked as supplementary deck context, not confirmed coverage.
-- All examples and plots are synthetic or hand-defined. No real scientific dataset or large neural/generative model was trained.
-- Equations and worked numerical examples were checked; primary reference titles and links were checked through web retrieval.
-- Governance is summarized at the conceptual level; legal deadlines and current legal obligations were not independently verified and are not asserted.
-- Author approved the Day 1 materials for public GitHub publication on 29 December 2026.
+Sources: Current Day 1 notes and notebooks from the existing repository, which were based on the private lecture decks and handwritten notes. The lecture topics and computational methods have been retained; the writing and code comments have been rewritten in simpler language.
 
-## Reproduce
+Environment: Python 3.12.16, NumPy 2.3.5, Matplotlib 3.10.8, IPython 9.19.1. Seed: 20261228. All three notebooks were executed cell by cell in separate fresh IPython processes. Jupyter-kernel execution was not available. Figure display is optional when running in plain Python; the files are still saved. The saved notebooks include actual text and plot outputs, and their notebook schemas were validated.
 
-Run from the repository root:
+Checks include independent-noise standard error, gradient descent against least squares, probability normalization and XOR, constant-field derivatives and periodic equivariance, batch normalization, gradient finite differences, toy contrastive loss, normal-distribution KL checks, Gaussian forward process checks, and causal masking. All passed. The test data in the polynomial and spring experiments are synthetic; no real-world validation was attempted.
 
-    python -m pip install -r requirements.txt
-    python tests/run_notebooks.py
+## Execution results
 
-The test runner extracts standard Python cells from each notebook and executes them in order in its own fresh Python process with a noninteractive plotting backend. This tests executable cells, assertions and figure generation; it is not a live Colab/Jupyter UI test. The notebooks follow nbformat 4 with code and Markdown cells and use NumPy and Matplotlib only.
+### 01-ml-foundations
 
-Executed locally with Python 3.12.16, NumPy 2.3.5, Matplotlib 3.10.8, seed 20261228.
+```text
+Cell 1 passed. NumPy: 2.3.5
+Cell 2 passed. Vectorized predictions: [23. 23. 22.]
+Cell 3 passed. Estimated stiffness: 18.046 N/m, offset 0.213 N
+Held-out RMSE: 0.109 N
+Cell 4 passed. 
+Cell 5 passed. Degree  1: train MSE=0.2322; validation MSE=0.2420
+Degree  3: train MSE=0.0239; validation MSE=0.0438
+Degree 15: train MSE=0.0159; validation MSE=0.7494
+Selected degree: 3 test MSE: 0.04180182011342151
+Cell 6 passed. Sigmoid(2): 0.8807970779778823 
+Softmax: [0.66524096 0.24472847 0.09003057] 
+XOR: [0 1 1 0]
+Total executed: 6
+```
 
-## Test results
+### 02-vision-foundations
 
-| Notebook | Code cells | Status | Checks |
-| --- | ---: | --- | --- |
-| 01 | 6 | PASS | Vectorized prediction, uncertainty scaling, least squares agreement, softmax normalization, XOR truth table |
-| 02 | 6 | PASS | Constant-field filtering, periodic equivariance, batch normalization, finite-difference gradient agreement, contrastive loss |
-| 03 | 5 | PASS | KL divergence, latent sample statistics, forward-noising mean/variance, causal masking and attention normalization |
+```text
+Cell 1 passed. NumPy: 2.3.5
+Cell 2 passed. 
+Cell 3 passed. Equivariance error: 0.0
+Cell 4 passed. Normalized batch:
+ [[-1.22473569 -1.2247443 ]
+ [ 0.          0.        ]
+ [ 1.22473569  1.2247443 ]]
+Cell 5 passed. Analytic: [-12.  -6.  -2.  -2.] Numerical: [-12.  -6.  -2.  -2.]
+Cell 6 passed. InfoNCE: 0.4075234748217174 Collapsed: 1.0986122886681098
+Total executed: 6
+```
 
-All nine exported figures were inspected visually. All 17 Python code cells executed without error. Numerical demonstrations test specific examples, not universal model performance. No outputs are embedded in notebook JSON; rerun to inspect outputs in Colab.
+### 03-generative-ai
 
-## Selected synthetic results
-
-- Spring simulation: true parameter 18 N/m; estimated stiffness 18.046 N/m, offset 0.213 N, held-out RMSE 0.109 N. Gradient descent agreed with least squares.
-- Polynomial simulation: degree 3 selected by validation (degree 1, 3, 15 compared); test MSE 0.0418.
-- Vision: periodic translation equivariance discrepancy was 0; gradient vector [-12, -6, -2, -2] agreed with finite differences.
-- Diffusion toy process: 30-step scalar empirical mean 0.784 versus theoretical 0.791, variance 0.851 versus theoretical 0.844.
-
-These are results of executed educational simulations, not observed measurements or results from the lectures.
+```text
+Cell 1 passed. NumPy: 2.3.5
+Cell 2 passed. Fitted mean=0.018; SD=2.043
+Cell 3 passed. KL=0.602 nats; sampled mean=1.005; SD=0.697
+Cell 4 passed. Empirical mean 0.784 vs 0.791; variance 0.851 vs 0.844
+Cell 5 passed. Attention weights:
+ [[1.    0.    0.   ]
+ [0.456 0.544 0.   ]
+ [0.324 0.302 0.374]] 
+Output:
+ [[1.    0.   ]
+ [0.456 1.088]
+ [1.071 0.978]]
+Total executed: 5
+```
