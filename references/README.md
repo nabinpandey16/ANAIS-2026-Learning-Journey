@@ -1,6 +1,12 @@
 # References and further reading
 
-Private lecture references, ANAIS, 28 December 2026: Sushant Gautam, From Math to Machine Learning; Anirban Ray, Deep Learning for Computer Vision; Dr. Zhang Jiehuang, Generative AI: How it works, and how to govern it.
+Some resources for exploring the topics covered in ANAIS 2026 in more depth.
+
+## Day 1 lectures (28 December 2026)
+
+- Sushant Gautam — From Math to Machine Learning
+- Anirban Ray — Deep Learning for Computer Vision
+- Dr. Zhang Jiehuang — Generative AI: How It Works and How to Govern It
 
 ## Foundations
 - Deisenroth, Faisal and Ong (2020), [Mathematics for Machine Learning](https://mml-book.github.io/).
@@ -20,5 +26,3 @@ Private lecture references, ANAIS, 28 December 2026: Sushant Gautam, From Math t
 - Ho, Jain & Abbeel (2020), [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239).
 - Ouyang et al. (2022), [Training Language Models to Follow Instructions with Human Feedback](https://arxiv.org/abs/2203.02155).
 - Assran et al. (2023), [Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture](https://arxiv.org/abs/2301.08243).
-
-Links checked against web source titles on 29 December 2026. These are references for independent study, not a claim that I have read every paper.
