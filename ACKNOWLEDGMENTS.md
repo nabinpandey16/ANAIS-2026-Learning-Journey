@@ -15,6 +15,8 @@ Thanks also to the creators of Stanford CS231n and NYU Deep Learning, resources 
 - Prof. Yipeng Liu — Tensor Computing for Machine Learning.
 - Ashutosh Modi — LLM Alignment.
 - Mar Gonzàlez I Català — Interpretability of LLMs.
+- Aritra Ambudh Dutta — Convolutional Neural Networks: The Crooked Scanner.
+- Megh Jesalpura — Autoencoders and Variational Autoencoders.
 
 These are my independent study notes, not official ANAIS course materials. I used ChatGPT to help organize the notes and develop Python examples.
 

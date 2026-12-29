@@ -14,6 +14,13 @@ Some resources for exploring the topics covered in ANAIS 2026 in more depth.
 - Ashutosh Modi — LLM Alignment
 - Mar Gonzàlez I Català — Interpretability of LLMs
 
+## Day 2 labs
+
+- Aritra Ambudh Dutta — Convolutional Neural Networks: The Crooked Scanner
+- Megh Jesalpura — Autoencoders and Variational Autoencoders
+- Acharya, Pant and Gyawali (2015), *Deep learning based large scale handwritten Devanagari character recognition*, SKIMA. [DHCD dataset](https://archive.ics.uci.edu/dataset/389/devanagari+handwritten+character+dataset).
+- Tuggener et al. (2023), [Efficient Rotation Invariance in Deep Neural Networks through Artificial Mental Rotation](https://arxiv.org/abs/2311.08525).
+
 ## Foundations
 - Deisenroth, Faisal and Ong (2020), [Mathematics for Machine Learning](https://mml-book.github.io/).
 - Prince (2023), [Understanding Deep Learning](https://udlbook.github.io/udlbook/).
