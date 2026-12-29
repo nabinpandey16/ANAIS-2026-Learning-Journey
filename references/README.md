@@ -8,6 +8,10 @@ Some resources for exploring the topics covered in ANAIS 2026 in more depth.
 - Anirban Ray — Deep Learning for Computer Vision
 - Dr. Zhang Jiehuang — Generative AI: How It Works and How to Govern It
 
+## Day 2 lecture (29 December 2026)
+
+- Yipeng Liu — Tensor Computing for Machine Learning
+
 ## Foundations
 - Deisenroth, Faisal and Ong (2020), [Mathematics for Machine Learning](https://mml-book.github.io/).
 - Prince (2023), [Understanding Deep Learning](https://udlbook.github.io/udlbook/).
