@@ -15,7 +15,9 @@ For example, suppose I know the mean and standard deviation of an idealized set 
 
 For independent observations, one way to learn a distribution is maximum likelihood:
 
-$$\theta^*=\arg\max_\theta\sum_{i=1}^n\log p_\theta(x_i).$$
+$$
+\theta^*=\arg\max_\theta\sum_{i=1}^n\log p_\theta(x_i).
+$$
 
 Not every generative model has a likelihood that can be directly calculated.
 
@@ -36,23 +38,31 @@ Usually the prior is $p(z)=\mathcal N(0,I)$. The decoder gives $p_\theta(x\mid z
 
 The data likelihood is
 
-$$p_\theta(x)=\int p_\theta(x\mid z)p(z)\,dz.$$
+$$
+p_\theta(x)=\int p_\theta(x\mid z)p(z)\,dz.
+$$
 
 This integral can be difficult to calculate directly. Using Jensen's inequality gives a lower bound (ELBO), under suitable support conditions:
 
-$$\log p_\theta(x)\geq \mathbb E_q[\log p_\theta(x\mid z)]-D_{KL}(q_\phi(z\mid x)\Vert p(z)).$$
+$$
+\log p_\theta(x)\geq \mathbb E_q[\log p_\theta(x\mid z)]-D_{KL}(q_\phi(z\mid x)\Vert p(z)).
+$$
 
 The first term is about reconstructing the data. The second term keeps the learned distribution close to the prior.
 
 For a Gaussian $\mathcal N(\mu,\sigma^2)$ and standard normal prior, the KL divergence is
 
-$$D_{KL}=\frac12(\mu^2+\sigma^2-1-\log\sigma^2).$$
+$$
+D_{KL}=\frac12(\mu^2+\sigma^2-1-\log\sigma^2).
+$$
 
 If $\mu=0$ and $\sigma=1$, KL is zero. For $\mu=1$ and $\sigma=1$, it is 0.5 nats.
 
 To make sampling differentiable through the encoder parameters, use
 
-$$z=\mu+\sigma\epsilon,\quad \epsilon\sim\mathcal N(0,1).$$
+$$
+z=\mu+\sigma\epsilon,\quad \epsilon\sim\mathcal N(0,1).
+$$
 
 This is the reparameterization trick. For generation, sample from the prior and use the decoder.
 
@@ -65,7 +75,9 @@ There are two networks:
 
 The original objective is
 
-$$\min_G\max_D\left[\mathbb E_{x\sim p_{data}}\log D(x)+\mathbb E_{z\sim p_z}\log(1-D(G(z)))\right].$$
+$$
+\min_G\max_D\left[\mathbb E_{x\sim p_{data}}\log D(x)+\mathbb E_{z\sim p_z}\log(1-D(G(z)))\right].
+$$
 
 The discriminator tries to maximize the objective. The generator tries to fool the discriminator; in practice it often minimizes $-\mathbb E_z\log D(G(z))$.
 
@@ -75,19 +87,25 @@ A GAN may generate very realistic-looking samples but only a few types of them. 
 
 The forward process slowly adds random noise:
 
-$$x_t=\sqrt{\alpha_t}x_{t-1}+\sqrt{1-\alpha_t}\epsilon_t,$$
+$$
+x_t=\sqrt{\alpha_t}x_{t-1}+\sqrt{1-\alpha_t}\epsilon_t,
+$$
 
 where $\alpha_t=1-\beta_t$ and $\epsilon_t\sim\mathcal N(0,I)$ independently at each step.
 
 Let $\bar\alpha_t=\prod_{s=1}^{t}\alpha_s$. Then
 
-$$x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon.$$
+$$
+x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon.
+$$
 
 So if $\bar\alpha_t$ becomes close to 0, the original structure mostly disappears.
 
 A common training objective is to predict the added noise:
 
-$$L=\mathbb E_{x_0,t,\epsilon}\|\epsilon-\epsilon_\theta(x_t,t)\|_2^2.$$
+$$
+L=\mathbb E_{x_0,t,\epsilon}\|\epsilon-\epsilon_\theta(x_t,t)\|_2^2.
+$$
 
 During generation, the learned reverse process starts with noise and gradually creates a sample.
 
@@ -99,7 +117,9 @@ This has a connection to stochastic processes in physics, but the noise added in
 
 Using the chain rule of probability,
 
-$$p(x_1,\ldots,x_T)=\prod_{t=1}^Tp(x_t\mid x_1,\ldots,x_{t-1}).$$
+$$
+p(x_1,\ldots,x_T)=\prod_{t=1}^Tp(x_t\mid x_1,\ldots,x_{t-1}).
+$$
 
 An autoregressive language model predicts the next token from earlier tokens. Tokens can be pieces of words, not just full words.
 
@@ -109,11 +129,15 @@ For three conditional probabilities $0.5,0.4,0.2$, the joint probability is $0.5
 
 Attention allows one token to use information from other tokens. Start with embeddings $X$:
 
-$$Q=XW_Q,\quad K=XW_K,\quad V=XW_V.$$
+$$
+Q=XW_Q,\quad K=XW_K,\quad V=XW_V.
+$$
 
 The attention equation is
 
-$$\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^T}{\sqrt{d_k}}+M\right)V.$$
+$$
+\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\left(\frac{QK^T}{\sqrt{d_k}}+M\right)V.
+$$
 
 $Q$, $K$ and $V$ are query, key and value matrices, $d_k$ is the key dimension, and $M$ is a mask. A causal mask prevents a token from looking at future tokens.
 
