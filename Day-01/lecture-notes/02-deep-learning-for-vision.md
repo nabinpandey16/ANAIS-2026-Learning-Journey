@@ -5,7 +5,7 @@
 
 Lecture by Anirban Ray.
 
-I focus on the mathematical ideas from computer vision that can also be used in physics and scientific computing. The examples below are study extensions, not results from real images.
+I focus on the mathematical ideas from computer vision that can also be used in physics and scientific computing. I use artificial examples to explain the ideas.
 
 ## 1. An image is an array
 
@@ -146,7 +146,7 @@ World models were another topic in the deck. A simple way to express a learned s
 
 $$z_{t+1}=g_\theta(z_t,a_t),$$
 
-where $z_t$ is the state and $a_t$ is an action or external forcing. In our drought project, I could think about changing soil-water storage under rainfall and evapotranspiration. This is a study extension. A useful world model needs more than good short-term prediction; physical consistency and longer-term stability matter.
+where $z_t$ is the state and $a_t$ is an action or external forcing. In our drought project, I could think about changing soil-water storage under rainfall and evapotranspiration. This is an idea for our project, not something demonstrated in the lecture. A useful world model needs more than good short-term prediction; physical consistency and longer-term stability matter.
 
 The deck also discussed molecular generation. That topic is not covered in detail here.
 
@@ -157,5 +157,3 @@ The deck also discussed molecular generation. That topic is not covered in detai
 I use synthetic shapes to understand kernels, check periodic translation equivariance, normalize a small array, compare gradient calculations and calculate a toy contrastive loss. No CNN is trained. For my atmospheric research, a useful next test would be comparing convolution-based derivatives against numerical derivatives with the correct grid spacing and units.
 
 **Lecture reference:** Anirban Ray, *Deep Learning for Computer Vision*, ANAIS 2026, 28 December 2026. Further reading: [CS231n](https://cs231n.stanford.edu/2021/), [Understanding Deep Learning](https://udlbook.github.io/udlbook/) and [primary papers](../../references/README.md).
-
-Independent notes and Python examples prepared with AI assistance. Original slides are not included.
