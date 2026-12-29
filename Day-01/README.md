@@ -1,6 +1,6 @@
 # Day 1 — 28 December 2026
 
-The first day introduced the mathematics behind machine learning, deep learning for computer vision, and generative AI alongside ethics and governance.
+Day 1 covered the mathematics of machine learning, computer vision, and generative AI and its governance.
 
 | Lecture | Notes | Notebook |
 | --- | --- | --- |
@@ -8,4 +8,4 @@ The first day introduced the mathematics behind machine learning, deep learning 
 | Deep Learning for Computer Vision — Anirban Ray | [Read](lecture-notes/02-deep-learning-for-vision.md) | [Notebook](notebooks/02-vision-foundations.ipynb) · [Open in Colab](https://colab.research.google.com/github/nabinpandey16/ANAIS-2026-Learning-Journey/blob/main/Day-01/notebooks/02-vision-foundations.ipynb) |
 | Generative AI and governance — Dr. Zhang Jiehuang | [Read](lecture-notes/03-generative-ai.md) | [Notebook](notebooks/03-generative-ai.ipynb) · [Open in Colab](https://colab.research.google.com/github/nabinpandey16/ANAIS-2026-Learning-Journey/blob/main/Day-01/notebooks/03-generative-ai.ipynb) |
 
-These are my notes from the first day. I have kept the equations and used small physics examples wherever they fit. The Python notebooks use artificial data, so they can run without downloading research datasets. Computer vision covers ideas that are useful for scientific computing rather than every architecture.
+I have included equations and small Python examples, with connections to physics where useful. For computer vision, I focus more on ideas I can use in scientific computing. All notebook examples use artificial data.
