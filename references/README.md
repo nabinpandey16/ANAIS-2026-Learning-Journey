@@ -8,9 +8,10 @@ Some resources for exploring the topics covered in ANAIS 2026 in more depth.
 - Anirban Ray — Deep Learning for Computer Vision
 - Dr. Zhang Jiehuang — Generative AI: How It Works and How to Govern It
 
-## Day 2 lecture (29 December 2026)
+## Day 2 lectures (29 December 2026)
 
 - Yipeng Liu — Tensor Computing for Machine Learning
+- Ashutosh Modi — LLM Alignment
 
 ## Foundations
 - Deisenroth, Faisal and Ong (2020), [Mathematics for Machine Learning](https://mml-book.github.io/).
@@ -20,13 +21,27 @@ Some resources for exploring the topics covered in ANAIS 2026 in more depth.
 ## Original papers
 - Kingma & Welling (2013 preprint), [Auto-Encoding Variational Bayes](https://arxiv.org/abs/1312.6114).
 - Goodfellow et al. (2014), [Generative Adversarial Networks](https://arxiv.org/abs/1406.2661).
-- Ioffe & Szegedy (2015), [Batch Normalization](https://arxiv.org/abs/1502.03167).
+- Ioffe & Szegedy (2015), [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](https://arxiv.org/abs/1502.03167).
 - He et al. (2015 preprint), [Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385).
 - Vaswani et al. (2017), [Attention Is All You Need](https://arxiv.org/abs/1706.03762).
 - van den Oord, Vinyals & Kavukcuoglu (2017), [Neural Discrete Representation Learning](https://arxiv.org/abs/1711.00937).
 - He et al. (2019 preprint), [Momentum Contrast for Unsupervised Visual Representation Learning](https://arxiv.org/abs/1911.05722).
 - Chen et al. (2020), [A Simple Framework for Contrastive Learning of Visual Representations](https://arxiv.org/abs/2002.05709).
-- Grill et al. (2020), [Bootstrap Your Own Latent](https://arxiv.org/abs/2006.07733).
+- Grill et al. (2020), [Bootstrap Your Own Latent: A New Approach to Self-Supervised Learning](https://arxiv.org/abs/2006.07733).
 - Ho, Jain & Abbeel (2020), [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239).
 - Ouyang et al. (2022), [Training Language Models to Follow Instructions with Human Feedback](https://arxiv.org/abs/2203.02155).
 - Assran et al. (2023), [Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture](https://arxiv.org/abs/2301.08243).
+
+## LLM alignment and reinforcement learning
+
+- Nathan Lambert, [Reinforcement Learning from Human Feedback](https://rlhfbook.com/).
+- Schulman et al. (2017), [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347).
+- Zhou et al. (2023), [LIMA: Less Is More for Alignment](https://arxiv.org/abs/2305.11206).
+- Rafailov et al. (2023), [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](https://arxiv.org/abs/2305.18290).
+- Ahmadian et al. (2024), [Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs](https://arxiv.org/abs/2402.14740).
+- Shao et al. (2024), [DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](https://arxiv.org/abs/2402.03300) (GRPO).
+- Zheng et al. (2025), [Group Sequence Policy Optimization](https://arxiv.org/abs/2507.18071).
+
+## Physics curriculum
+
+- Tribhuvan University, [Curriculum of B.Sc. Four Year (Physics), 2015](https://media.collegeinfonepal.com/courses/curriculum_files/BSc_Physics_-_Tribhuvan_University_Syllabus__Course_Structure.pdf).
