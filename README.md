@@ -10,7 +10,7 @@ This is my study notebook, not an official course handout. My aim is to understa
 | --- | --- | --- | --- |
 | 01 | 28 Dec 2026 | Mathematical foundations of ML; deep learning for vision; generative AI and governance | [Day 1](Day-01/README.md) |
 
-New entries will be added as I work through the material. The [progress tracker](LEARNING_PROGRESS.md) records preparation and verification, not mastery.
+New entries will be added as I work through the material.
 
 ## How to use these notes
 
