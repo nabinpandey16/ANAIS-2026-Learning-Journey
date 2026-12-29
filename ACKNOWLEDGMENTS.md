@@ -13,6 +13,7 @@ Thanks also to the creators of Stanford CS231n and NYU Deep Learning, resources 
 ## Day 2 (29 December 2026)
 
 - Prof. Yipeng Liu — Tensor Computing for Machine Learning.
+- Ashutosh Modi — LLM Alignment.
 
 These are my independent study notes, not official ANAIS course materials. I used ChatGPT to help organize the notes and develop Python examples.
 
