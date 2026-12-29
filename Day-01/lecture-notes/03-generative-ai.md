@@ -145,7 +145,7 @@ The same model that can generate useful text or data can give wrong information.
 
 None of these steps guarantees that a system is safe or correct.
 
-The lecture compared laws and policy approaches in the EU, Singapore and Nepal. These are examples from the deck, not an updated legal review. Exact laws and policies need to be checked using official sources.
+The lecture compared laws and policy approaches in the EU, Singapore and Nepal. Laws and policies can change, so I would check official sources before relying on the details.
 
 ### Connection to scientific research
 
@@ -166,5 +166,3 @@ Questions to try:
 - How could I test whether generated climate data obey physical constraints?
 
 **Lecture reference:** Dr. Zhang Jiehuang, *Generative AI: How It Works and How to Govern It*, ANAIS 2026, 28 December 2026. See [further reading](../../references/README.md).
-
-Independent notes and Python examples prepared with AI assistance. Original slides are not included.
