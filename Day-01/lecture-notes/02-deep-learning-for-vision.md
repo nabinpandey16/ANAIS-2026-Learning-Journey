@@ -21,19 +21,25 @@ For atmospheric science, a satellite field is also an array on a grid. Local pat
 
 A simple network with one hidden layer can be written as
 
-$$z=Wx+b,\qquad h=\phi(z),\qquad \hat y=v^Th+c.$$
+$$
+z=Wx+b,\qquad h=\phi(z),\qquad \hat y=v^Th+c.
+$$
 
 Here $\phi$ is the activation function. If there are $d$ inputs and $m$ hidden units, $W$ has shape $(m,d)$.
 
 For a squared-error loss $L=\frac12(\hat y-y)^2$, define $\delta=\hat y-y$. Then
 
-$$\frac{\partial L}{\partial v}=\delta h,\qquad \frac{\partial L}{\partial c}=\delta.$$
+$$
+\frac{\partial L}{\partial v}=\delta h,\qquad \frac{\partial L}{\partial c}=\delta.
+$$
 
 Using the chain rule again,
 
-$$d=\delta v\odot\phi'(z),\qquad
+$$
+d=\delta v\odot\phi'(z),\qquad
 \frac{\partial L}{\partial W}=dx^T,\qquad
-\frac{\partial L}{\partial b}=d.$$
+\frac{\partial L}{\partial b}=d.
+$$
 
 Here $\odot$ means elementwise multiplication.
 
@@ -45,13 +51,17 @@ Think of moving a small matrix (kernel) across a larger matrix. At every locatio
 
 The operation usually called convolution in deep learning is actually cross-correlation, because the kernel is not reversed.
 
-$$Y_{ij}=b+\sum_{a,r,c}K_{a,r,c}X_{iS+a-P,jS+r-P,c}.$$
+$$
+Y_{ij}=b+\sum_{a,r,c}K_{a,r,c}X_{iS+a-P,jS+r-P,c}.
+$$
 
 $S$ is the stride (step size), $P$ is padding and $K$ is the kernel. Multiple kernels produce multiple output channels.
 
 For a kernel of height $K_h$ with dilation 1,
 
-$$H_{out}=\left\lfloor\frac{H+2P-K_h}{S}\right\rfloor+1.$$
+$$
+H_{out}=\left\lfloor\frac{H+2P-K_h}{S}\right\rfloor+1.
+$$
 
 Example: a $32\times32$ image, $3\times3$ kernel, stride 1 and padding 1 gives a $32\times32$ output. Without padding the output is $30\times30$.
 
@@ -61,7 +71,9 @@ If there are 16 filters with 3 input channels, the number of parameters is $16(3
 
 For a function on a grid,
 
-$$\frac{df}{dx}\approx\frac{f(x+\Delta x)-f(x-\Delta x)}{2\Delta x}.$$
+$$
+\frac{df}{dx}\approx\frac{f(x+\Delta x)-f(x-\Delta x)}{2\Delta x}.
+$$
 
 This is similar to moving the filter $[-1,0,1]/(2\Delta x)$ over the field. A constant field gives zero. A learned CNN filter does not necessarily represent a physical derivative.
 
@@ -73,9 +85,13 @@ Max pooling keeps the largest value in a small region, e.g. $2\times2$. It reduc
 
 The idea is to normalize activations using the mean and variance from the current batch.
 
-$$\mu_B=\frac1m\sum_i x_i,\qquad s_B^2=\frac1m\sum_i(x_i-\mu_B)^2,$$
+$$
+\mu_B=\frac1m\sum_i x_i,\qquad s_B^2=\frac1m\sum_i(x_i-\mu_B)^2,
+$$
 
-$$\tilde x_i=\frac{x_i-\mu_B}{\sqrt{s_B^2+\varepsilon}},\qquad y_i=\gamma\tilde x_i+\beta.$$
+$$
+\tilde x_i=\frac{x_i-\mu_B}{\sqrt{s_B^2+\varepsilon}},\qquad y_i=\gamma\tilde x_i+\beta.
+$$
 
 $\gamma$ and $\beta$ are learned scale and shift. $\varepsilon$ prevents division by zero. For $[1,3]$, the normalized values are approximately $[-1,1]$.
 
@@ -83,7 +99,9 @@ In a CNN, this is usually done per channel over batch and spatial dimensions. Du
 
 The deck also introduced AlexNet and VGG as examples of stacked convolution layers. ResNet introduces a shortcut:
 
-$$y=x+F(x).$$
+$$
+y=x+F(x).
+$$
 
 This gives a direct path for information and gradients (a projection is needed if shapes differ).
 
@@ -104,19 +122,25 @@ Stride-one convolution on an infinite or periodic grid is translation equivarian
 
 An autoencoder has two parts:
 
-$$z=e_\phi(x),\qquad \hat x=d_\theta(z).$$
+$$
+z=e_\phi(x),\qquad \hat x=d_\theta(z).
+$$
 
 The encoder creates a representation $z$ and the decoder tries to reconstruct the input. A denoising autoencoder tries to reconstruct a clean input from a corrupted version.
 
 For a VAE, we learn a distribution of latent values instead of only one fixed code, for example
 
-$$q_\phi(z\mid x)=\mathcal N(\mu_\phi(x),\operatorname{diag}(\sigma_\phi^2(x))).$$
+$$
+q_\phi(z\mid x)=\mathcal N(\mu_\phi(x),\mathrm{diag}(\sigma_\phi^2(x))).
+$$
 
 We can sample using $z=\mu+\sigma\odot\epsilon$ with $\epsilon\sim\mathcal N(0,I)$. See [lecture 3](03-generative-ai.md#3-variational-autoencoders-vae) for the loss.
 
 VQ-VAE instead uses a codebook of discrete vectors. Choose the closest one:
 
-$$k=\arg\min_j\|z_e-e_j\|^2,\qquad z_q=e_k.$$
+$$
+k=\arg\min_j\|z_e-e_j\|^2,\qquad z_q=e_k.
+$$
 
 The decoder reconstructs using this code. Training needs a way to handle the nondifferentiable selection. A learned code is not automatically a meaningful physical variable.
 
@@ -130,7 +154,9 @@ If both representations always become the same constant, they contain no useful 
 
 A positive pair represents two related views. Negative pairs are usually unrelated. One contrastive loss is InfoNCE:
 
-$$L=-\log\frac{\exp(s(q,k^+)/\tau)}{\sum_j\exp(s(q,k_j)/\tau)}.$$
+$$
+L=-\log\frac{\exp(s(q,k^+)/\tau)}{\sum_j\exp(s(q,k_j)/\tau)}.
+$$
 
 $s$ is similarity (often cosine similarity), and $\tau$ is the temperature. Lower temperature gives more emphasis to the largest similarities.
 
@@ -144,7 +170,9 @@ JEPA predicts a representation of a target from a context instead of predicting 
 
 World models were another topic in the deck. A simple way to express a learned state transition is
 
-$$z_{t+1}=g_\theta(z_t,a_t),$$
+$$
+z_{t+1}=g_\theta(z_t,a_t),
+$$
 
 where $z_t$ is the state and $a_t$ is an action or external forcing. In our drought project, I could think about changing soil-water storage under rainfall and evapotranspiration. This is an idea for our project, not something demonstrated in the lecture. A useful world model needs more than good short-term prediction; physical consistency and longer-term stability matter.
 
