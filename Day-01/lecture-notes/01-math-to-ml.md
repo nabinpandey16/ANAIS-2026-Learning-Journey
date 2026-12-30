@@ -5,11 +5,11 @@
 
 Lecture by Sushant Gautam.
 
-These are my notes on the mathematics behind machine learning. I use small examples from physics and atmospheric science to understand the concepts. All numerical examples are hypothetical or simulated.
+The mathematics behind machine learning, with small physics and atmospheric science examples. All numerical examples are hypothetical or simulated.
 
-## 1. How can we represent data?
+## 1. Data as vectors and matrices
 
-A feature is simply a quantity we give to a model. For example, to predict air temperature, I could use humidity, wind speed and pressure. I can write the input as a vector:
+A feature is a quantity given to a model. For example, humidity, wind speed and pressure can be features for predicting air temperature. The input is a vector:
 
 $$
 \mathbf x=(x_1,x_2,\ldots,x_d)^T
@@ -23,7 +23,7 @@ $$
 
 Here $w_j$ is the weight of each feature and $b$ is the bias. Suppose a toy heating model has $x=(3,10)$, $w=(2,0.5)$ and $b=12$. The predicted temperature is $2(3)+0.5(10)+12=23$ °C. This is only an invented example.
 
-If I have $n$ samples with $d$ features, I can store them in a matrix $X$ of shape $(n,d)$. Then
+For $n$ samples with $d$ features, the data matrix $X$ has shape $(n,d)$. Then
 
 $$
 \hat{\mathbf y}=X\mathbf w+b\mathbf 1_n.
@@ -37,11 +37,11 @@ w = np.array([2., 0.5])
 print(X @ w + 12)
 ```
 
-The result is a prediction for every row. For images, we can also use arrays, but flattening removes the explicit spatial dimensions.
+The result is one prediction for each row. Images are also arrays, but flattening removes the explicit spatial dimensions.
 
 ## 2. Probability and uncertainty
 
-In physics, measurements are rarely exactly equal to the theoretical values. I can write an observation as
+In physics, measurements rarely match theoretical values exactly. An observation can be written as
 
 $$
 Y=f(\mathbf x)+\epsilon
@@ -55,7 +55,7 @@ $$
 
 This assumption is useful but not always correct.
 
-If I repeat an independent measurement $n$ times, each with variance $\sigma^2$,
+For $n$ independent measurements, each with variance $\sigma^2$,
 
 $$
 \mathrm{Var}(\bar Y)=\frac{\sigma^2}{n},\qquad SE=\frac\sigma{\sqrt n}.
@@ -107,7 +107,7 @@ For independent Gaussian errors with constant variance, maximizing the likelihoo
 
 ## 4. Gradient descent
 
-Suppose I fit a line $\hat y=wx+b$. I can calculate the loss and its derivatives:
+For a fitted line $\hat y=wx+b$, the loss and its derivatives are:
 
 $$
 L=\frac1n\sum_i(wx_i+b-y_i)^2,
@@ -131,11 +131,11 @@ Here $\eta$ is the learning rate. If it is too large, the parameters may jump pa
 
 Example: $L(w)=(w-4)^2$. Start at $w=1$. The slope is $-6$. With $\eta=0.1$, the next value is $1-0.1(-6)=1.6$.
 
-This reminds me of $F=-dU/dx$ in mechanics: both use a negative gradient, although gradient descent is not Newton's equation of motion.
+A similar idea appears in mechanics: $F=-dU/dx$. Both use a negative gradient, but gradient descent is not Newton's equation of motion.
 
 ### Mini-batches and optimizers
 
-Rather than calculate the gradient using every sample, I can use a batch $B$:
+A batch $B$ uses a subset of the data to estimate the gradient:
 
 $$
 g_B=\frac1{|B|}\sum_{i\in B}\nabla_\theta\ell_i.
@@ -193,13 +193,13 @@ For logits $[2,1,0]$, the three probabilities are about $[0.665,0.245,0.090]$. S
 
 If a model learns every small fluctuation in the training data, it may not work on new data. That is overfitting. Underfitting is when the model is too simple or not trained enough to capture the pattern.
 
-I need three separate parts of the data:
+The dataset is usually divided into three parts:
 
 - Training: fit the parameters.
 - Validation: select model settings.
 - Test: check the selected model on unseen data.
 
-For my air-quality or climate research, I should normally use older observations for training and later observations for testing if the goal is forecasting. Random splitting can mix very similar days.
+For forecasting air quality or climate, train on older observations and test on later ones. Random splitting can mix very similar days.
 
 Regularization adds a penalty to the loss:
 
@@ -209,7 +209,7 @@ $$
 
 L2 uses $R=\sum_jw_j^2$ to shrink weights, while L1 uses $R=\sum_j|w_j|$ and can make some weights zero. Select $\lambda$ with validation, not the test data. Preprocessing should also be fitted on training data.
 
-## 7. Why do we need nonlinear activation?
+## 7. Nonlinear activation
 
 Two linear (affine) layers together are still one linear model:
 
@@ -217,7 +217,7 @@ $$
 W_2(W_1x+b_1)+b_2=(W_2W_1)x+W_2b_1+b_2.
 $$
 
-So we need a nonlinear activation between layers.
+Nonlinear activations allow the network to learn patterns that a single linear model cannot.
 
 | Activation | Equation |
 | --- | --- |
@@ -234,21 +234,21 @@ $$
 \hat y=\mathrm{ReLU}(x_1+x_2)-2\mathrm{ReLU}(x_1+x_2-1).
 $$
 
-I can check all four inputs. In a learned network, backpropagation calculates derivatives and the optimizer uses them to update parameters.
+This works for all four XOR inputs. In a learned network, backpropagation calculates derivatives and the optimizer updates the parameters.
 
 ## Python practice
 
 [Notebook 01](../notebooks/01-ml-foundations.ipynb)
 
-In the spring example I use Hooke's law, $F=kx$, with artificial noise and an offset to see whether gradient descent can estimate $k$.
+A synthetic spring experiment uses Hooke's law, $F=kx$, with random noise and a force offset. Gradient descent estimates the spring constant $k$.
 
 ![Synthetic Hooke-law fit and gradient descent](../figures/ml_training.png)
 
 Other examples show how averaging affects noise, how the learning rate changes convergence, why a very complex polynomial may overfit, and how sigmoid, softmax and XOR work. No actual spring or atmospheric observations are used.
 
 Questions to try:
-- How does the fitted spring constant change if I increase the measurement noise?
-- Why should I not select the model using the test set?
-- What happens when I make the learning rate too large?
+- How does measurement noise affect the fitted spring constant?
+- Why keep the test set separate during model selection?
+- What happens when the learning rate is too large?
 
 **Lecture reference:** Sushant Gautam, *From Math to Machine Learning*, ANAIS 2026, 28 December 2026. Further reading: [Mathematics for Machine Learning](https://mml-book.github.io/) and [Understanding Deep Learning](https://udlbook.github.io/udlbook/).

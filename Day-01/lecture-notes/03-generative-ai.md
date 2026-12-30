@@ -5,13 +5,13 @@
 
 Lecture by Dr. Zhang Jiehuang.
 
-These notes explain the basic mathematics of generative models and some issues with using AI. I connect the concepts to scientific data using hypothetical examples.
+Generative models, their mathematics and some issues with using AI. The scientific examples are hypothetical.
 
 ## 1. What is a generative model?
 
 A discriminative model predicts an output from an input, e.g. $p(y\mid x)$. A generative model tries to learn how data are distributed, e.g. $p_\theta(x)$ or $p_\theta(x\mid c)$ where $c$ is a condition or prompt.
 
-For example, suppose I know the mean and standard deviation of an idealized set of temperature measurements. I could generate more values by sampling from a Gaussian distribution. However, that does not mean the generated temperatures are real measurements or even follow real atmospheric dynamics.
+A Gaussian distribution can generate artificial temperature values from a mean and standard deviation. But realistic-looking temperatures are not measured temperatures, and they may not follow real atmospheric dynamics.
 
 For independent observations, one way to learn a distribution is maximum likelihood:
 
@@ -109,7 +109,7 @@ $$
 
 During generation, the learned reverse process starts with noise and gradually creates a sample.
 
-This has a connection to stochastic processes in physics, but the noise added in an AI diffusion model is not the same thing as heat physically diffusing through material. In the notebook I only simulate forward noising, not the learned reverse process.
+This connects with stochastic processes in physics, but adding noise in an AI diffusion model is not the same as heat diffusing through material. The notebook simulates forward noising only, not the learned reverse process.
 
 ![Forward noising of a synthetic field](../figures/generative_diffusion.png)
 
@@ -159,7 +159,7 @@ Different systems may use different methods. A likely answer is not necessarily 
 
 The same model that can generate useful text or data can give wrong information. Some problems and possible safeguards are:
 
-| Problem | What can we do? |
+| Problem | Possible response |
 | --- | --- |
 | Bias | Check data representation and performance across groups |
 | Hallucination | Verify statements and references against sources |
@@ -169,24 +169,24 @@ The same model that can generate useful text or data can give wrong information.
 
 None of these steps guarantees that a system is safe or correct.
 
-The lecture compared laws and policy approaches in the EU, Singapore and Nepal. Laws and policies can change, so I would check official sources before relying on the details.
+The lecture compared laws and policy approaches in the EU, Singapore and Nepal. For current legal details, check official sources.
 
 ### Connection to scientific research
 
-If I use AI in my thesis, I should check the equations, citations and calculations myself. A generated rainfall field could look real but violate physical constraints, such as non-negativity or a water balance. Similarly, a generated reference could have a convincing title without actually existing.
+In a physics thesis, equations, citations and calculations from AI need checking. A generated rainfall field could look real but violate non-negativity or a water balance. A generated reference could sound convincing without actually existing.
 
-Synthetic data can help me test code, but I cannot use it as a replacement for missing observations and call it a scientific result.
+Synthetic data are useful for testing code, but they must not be presented as real observations or scientific results.
 
 ## Python practice
 
 [Notebook 03](../notebooks/03-generative-ai.ipynb)
 
-I fit one Gaussian to a synthetic two-peak distribution, calculate VAE KL divergence, simulate adding Gaussian noise and compute attention on small matrices. No VAE, GAN, diffusion model or language model is trained.
+The notebook fits one Gaussian to an artificial two-peak distribution, calculates VAE KL divergence, simulates adding Gaussian noise and computes attention on small matrices. No VAE, GAN, diffusion model or language model is trained.
 
 Questions to try:
 - Why can't one Gaussian represent every distribution?
 - What happens to the forward process as $\bar\alpha_t$ approaches zero?
-- What changes if I remove the causal attention mask?
-- How could I test whether generated climate data obey physical constraints?
+- What changes when the causal attention mask is removed?
+- How can generated climate data be checked against physical constraints?
 
 **Lecture reference:** Dr. Zhang Jiehuang, *Generative AI: How It Works and How to Govern It*, ANAIS 2026, 28 December 2026. See [further reading](../../references/README.md).

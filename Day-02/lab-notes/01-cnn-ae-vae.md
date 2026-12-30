@@ -10,7 +10,7 @@ Lab 2: Megh Jesalpura — *Autoencoders and Variational Autoencoders*
 
 ### 1. The scanner problem (slides 1–2, 13)
 
-A model trained on upright Nepali handwritten characters may not work well on rotated or noisy images. The aim of this lab is to see how we can solve this problem.
+A model trained on upright Nepali handwritten characters may fail on rotated or noisy images. The lab explores rotation correction and classification.
 
 The lab uses the Devanagari Handwritten Character Dataset (DHCD) [2].
 
@@ -35,7 +35,7 @@ $$
 Y_{ij}=\sum_{u,v}K_{uv}X_{i+u,j+v}+b
 $$
 
-$Y$ is the feature map and $b$ is the bias. We multiply the overlapping values and add them. In most CNNs the filter is not flipped, so this operation is actually cross-correlation.
+$Y$ is the feature map and $b$ is the bias. Multiply the overlapping values and add the products. In most CNNs the filter is not flipped, so this is actually cross-correlation.
 
 Example of a filter:
 
@@ -108,7 +108,7 @@ $$
 y=\gamma\frac{x-\mu_B}{\sqrt{\sigma_B^2+\epsilon}}+\beta
 $$
 
-$\mu_B$ is the batch mean, $\sigma_B^2$ is the variance, $\gamma$ and $\beta$ are learned parameters. $\epsilon$ is a small number to avoid division by zero. During testing we normally use the stored running mean and variance.
+$\mu_B$ is the batch mean, $\sigma_B^2$ is the variance, $\gamma$ and $\beta$ are learned parameters. $\epsilon$ avoids division by zero. During testing, batch normalization normally uses the stored running mean and variance.
 
 #### Network used in the lab (slides 7–11)
 
@@ -137,7 +137,7 @@ The final stage gives $128\times4\times4=2048$ values. Flatten converts them int
 
 The linear layer gives one score for each of the 46 characters. It has $2048\times46+46=94254$ parameters.
 
-For angle prediction, we keep the same type of feature extractor but use a different head: 2048 → 128 → 2. The full angle network has 560,130 parameters.
+The angle network uses the same type of feature extractor but a different head: 2048 → 128 → 2. The full angle network has 560,130 parameters.
 
 ### 5. Receptive field (slide 9)
 
@@ -177,7 +177,7 @@ The training process is:
 3. Calculate gradients using backpropagation.
 4. Update weights using Adam.
 
-The lab uses batch size 128, giving 611 batches in one epoch for 78,200 training images. The learning rate reaches 0.003 during training. We use 5, 10 and 15 epochs for tasks 1, 2 and 3 respectively.
+The lab uses batch size 128, giving 611 batches in one epoch for 78,200 training images. The learning rate reaches 0.003 during training. Tasks 1, 2 and 3 use 5, 10 and 15 epochs respectively.
 
 ### 7. Distribution shift (slide 13)
 
@@ -262,7 +262,7 @@ The augmented training set keeps about 25% of images clean. This is to help the 
 - Recognizing features in microscope images when cameras or lighting are different.
 - Satellite image classification with noisy or missing pixels. Rotation is not always suitable because north, slope and wind direction can be important.
 
-Distribution shift also applies to my air pollution research. A model trained on one PM2.5 station may give different results at another station or in a different year. Errors can be compared by station and year. This does not necessarily require a CNN.
+Distribution shift also occurs in air pollution research. A model trained on one PM2.5 station may give different results at another station or in another year. Compare errors by station and year. This does not necessarily require a CNN.
 
 ## Lab 2 — Autoencoders and Variational Autoencoders
 
@@ -306,7 +306,7 @@ $$
 q_\phi(z\mid x)=\mathcal{N}(\mu_\phi(x),\mathrm{diag}(\sigma_\phi^2(x)))
 $$
 
-The encoder gives a mean $\mu$ and variance $\sigma^2$ for each latent dimension. We usually take the prior as $p(z)=\mathcal{N}(0,I)$. Given a sampled latent value $z$, the decoder gives the image distribution $p_\theta(x\mid z)$.
+The encoder gives a mean $\mu$ and variance $\sigma^2$ for each latent dimension. A common prior is $p(z)=\mathcal{N}(0,I)$. Given a sampled latent value $z$, the decoder gives the image distribution $p_\theta(x\mid z)$.
 
 $$
 p_\theta(x,z)=p(z)p_\theta(x\mid z)
@@ -341,7 +341,7 @@ $$
 \mathcal{L}=\mathbb{E}_{q_\phi(z\mid x)}[\log p_\theta(x\mid z)]-D_{\mathrm{KL}}(q_\phi(z\mid x)\Vert p(z))
 $$
 
-The first term measures how well the decoder explains the input. KL divergence tells us how different the encoder distribution is from the prior.
+The first term measures how well the decoder explains the input. KL divergence measures how different the encoder distribution is from the prior.
 
 Relation to the marginal log-likelihood:
 
@@ -349,7 +349,7 @@ $$
 \log p_\theta(x)=\mathcal{L}+D_{\mathrm{KL}}(q_\phi(z\mid x)\Vert p_\theta(z\mid x))
 $$
 
-KL divergence is always non-negative. Therefore $\mathcal{L}\leq\log p_\theta(x)$. We maximize the ELBO because calculating the exact probability is difficult.
+KL divergence is always non-negative. Therefore $\mathcal{L}\leq\log p_\theta(x)$. Maximizing the ELBO is easier than calculating the exact probability.
 
 If the posterior is a diagonal Gaussian and the prior is standard normal, the KL term is
 
@@ -359,7 +359,7 @@ $$
 
 If $\mu_j=0$ and $\sigma_j=1$ for every dimension, KL becomes zero.
 
-In code we predict $v=\log\sigma^2$. This means $\sigma^2=e^v$ is always positive.
+The network predicts $v=\log\sigma^2$. This means $\sigma^2=e^v$ is always positive.
 
 For a Gaussian decoder with fixed variance, minimizing the negative ELBO gives a weighted squared reconstruction error plus KL. The lab uses the sum of squared errors plus KL. Using a mean instead of a sum changes the balance between the terms unless the weights are adjusted.
 
@@ -371,7 +371,7 @@ $$
 \epsilon\sim\mathcal{N}(0,I),\qquad z=\mu+\sigma\odot\epsilon
 $$
 
-Here $\odot$ means element-wise multiplication. The randomness comes from $\epsilon$. We can now differentiate $z$ with respect to $\mu$ and $\sigma$.
+Here $\odot$ means element-wise multiplication. The randomness comes from $\epsilon$, but $z$ can still be differentiated with respect to $\mu$ and $\sigma$.
 
 Small example: if $\mu=2$, $\sigma=0.5$ and $\epsilon=-1$,
 
@@ -385,7 +385,7 @@ $$
 \hat{\mathcal{L}}=\frac{1}{L}\sum_{l=1}^{L}\log p_\theta(x\mid z^{(l)})-D_{\mathrm{KL}}
 $$
 
-In the auto-encoding variational Bayes (AEVB) training loop we encode a batch, sample $z$, decode it, calculate the loss and update the parameters. We can use one sample per image when training, as in the lab notebook.
+The auto-encoding variational Bayes (AEVB) loop encodes a batch, samples $z$, decodes it, calculates the loss and updates the parameters. The lab notebook uses one sample per image during training.
 
 ### 6. Generate an image using the latent space (slides 4, 10)
 
@@ -421,7 +421,7 @@ A good reconstructed image does not always mean the latent values are useful for
 
 ### 8. A few applications in research
 
-**ERA5:** An AE could be used to compress specific humidity grids (latitude × longitude) at a fixed pressure level. For my research, I could compare it with PCA using the same number of latent values. The data should be split by time and standardized using training data only. Reconstruction error in kg/kg and changes in spatial patterns are useful checks.
+**ERA5:** An AE could compress specific humidity grids (latitude × longitude) at a fixed pressure level. Compare it with PCA using the same number of latent values. Split by time and standardize using training data only. Check reconstruction error in kg/kg and changes in spatial patterns.
 
 **Missing PM2.5:** A denoising AE could take a window of hourly concentrations and a mask showing available hours. Known observations, including consecutive hours, can be hidden to test the reconstruction against interpolation or a station-hour average. MAE or RMSE should be calculated only for the hidden known values. The reconstructed values are estimates, not measurements.
 

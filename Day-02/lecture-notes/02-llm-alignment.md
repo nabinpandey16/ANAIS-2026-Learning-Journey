@@ -248,7 +248,7 @@ A generative judge can explain why it favors one answer. Swapping the order of a
 
 ## 6. RLHF objective and KL divergence
 
-If we optimize only the reward, the model may find ways to get a high score without being genuinely useful. A reference policy helps reduce extreme changes.
+Optimizing only the reward can lead to high scores without genuinely useful answers. A reference policy helps reduce extreme changes.
 
 $$
 J(\theta)=\mathbb{E}_{x,y\sim\pi_\theta}[r_\phi(x,y)]-\beta\mathbb{E}_x[D_{\mathrm{KL}}(\pi_\theta\mid\mid\pi_{\mathrm{ref}})]
@@ -274,7 +274,7 @@ The notebook calculates this distribution for three possible answers with artifi
 
 ## 7. Policy gradient
 
-Instead of selecting the best action directly, we can adjust $\theta$ to improve the expected reward.
+Policy gradient adjusts $\theta$ to improve the expected reward rather than directly selecting the best action.
 
 For a one-step problem with reward $r(a)$,
 
@@ -288,13 +288,13 @@ $$
 \nabla_\theta\pi_\theta(a)=\pi_\theta(a)\nabla_\theta\log\pi_\theta(a)
 $$
 
-we obtain
+the gradient becomes
 
 $$
 \nabla_\theta J=\mathbb{E}_{a\sim\pi_\theta}[r(a)\nabla_\theta\log\pi_\theta(a)]
 $$
 
-This is the log-derivative trick. It allows us to estimate the gradient by sampling actions instead of summing every possible action. The same idea applies to entire trajectories using their log-probabilities and returns. For language models,
+This is the log-derivative trick. Sampling actions can estimate the gradient without summing every possible action. The same idea applies to entire trajectories using their log-probabilities and returns. For language models,
 
 $$
 \log\pi_\theta(y\mid x)=\sum_t\log\pi_\theta(y_t\mid x,y_{<t})
@@ -316,7 +316,7 @@ $$
 \widehat{g}=(G-b(s))\nabla_\theta\log\pi_\theta(a\mid s)
 $$
 
-Why can we subtract the baseline? For any fixed state,
+Why does subtracting a baseline work? For any fixed state,
 
 $$
 \mathbb{E}_{a\sim\pi_\theta}[\nabla_\theta\log\pi_\theta(a\mid s)]=0
@@ -342,7 +342,7 @@ This provides a prompt-specific comparison without a learned critic. For rewards
 
 ## 8. PPO: proximal policy optimization
 
-If we take a large gradient step, an action probability may change too much at once. PPO uses a clipped surrogate objective to discourage this.
+A large gradient step may change an action probability too much. PPO uses a clipped surrogate objective to discourage this.
 
 For a token or action sampled from the old policy,
 
@@ -438,16 +438,16 @@ One limitation is **preference displacement**. Suppose the probabilities for a c
 
 These have different assumptions and training objectives. There is no single best method for every task.
 
-## 12. How I could use preference learning
+## 12. Preference learning for physics question answering
 
-A possible application for my studies is a small physics question-answering assistant. Instead of rewarding only fluent writing, I could compare answers using criteria such as:
+A small physics question-answering assistant could reward more than fluent writing. Answers can be compared using criteria such as:
 
 - Correct physical equation and units.
 - Correct numerical result.
 - Clear explanation of assumptions.
 - No invented data or references.
 
-I could create a small set of original physics questions, make paired example answers and label them using a rubric. A simple reward model could be compared with a basic answer verifier on held-out questions. Questions from the same problem template should not be treated as fully independent when splitting data.
+A small dataset could contain original physics questions, paired answers and preference labels from a rubric. Compare a simple reward model with an answer verifier on held-out questions. Keep questions from the same problem template together when splitting the data.
 
 For another general example, a coding assistant can be evaluated using executable unit tests. Passing tests is an outcome reward, but incomplete tests can be exploited. Human review is still useful for readability and correctness outside the tests.
 

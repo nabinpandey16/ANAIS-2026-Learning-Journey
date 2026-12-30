@@ -5,7 +5,7 @@
 
 Lecture by Anirban Ray.
 
-I focus on the mathematical ideas from computer vision that can also be used in physics and scientific computing. I use artificial examples to explain the ideas.
+Computer vision uses local patterns, symmetry and learned representations. The examples also show connections with numerical physics and scientific computing.
 
 ## 1. An image is an array
 
@@ -43,11 +43,11 @@ $$
 
 Here $\odot$ means elementwise multiplication.
 
-Take one ReLU unit with $x=2$, $w=0.5$, $b=0$, $v=3$, $c=0$ and target $y=5$. The hidden value is 1, prediction 3 and loss 2. The gradients with respect to $(w,b,v,c)$ are $(-12,-6,-2,-2)$. In the notebook I check these with finite differences.
+Take one ReLU unit with $x=2$, $w=0.5$, $b=0$, $v=3$, $c=0$ and target $y=5$. The hidden value is 1, prediction 3 and loss 2. The gradients with respect to $(w,b,v,c)$ are $(-12,-6,-2,-2)$. The notebook checks these with finite differences.
 
 ## 3. Convolution
 
-Think of moving a small matrix (kernel) across a larger matrix. At every location we multiply the nearby values by the kernel and add them.
+A small matrix (kernel) moves across a larger matrix. At each location, multiply the overlapping values and add the products. A filter can highlight an edge even if it appears somewhere else in the image.
 
 The operation usually called convolution in deep learning is actually cross-correlation, because the kernel is not reversed.
 
@@ -107,7 +107,7 @@ This gives a direct path for information and gradients (a projection is needed i
 
 ## 5. Invariance and equivariance
 
-If I apply a transformation $T$ to the input, there are two useful ideas:
+For a transformation $T$ of the input, there are two useful ideas:
 
 - Invariance: $f(Tx)=f(x)$.
 - Equivariance: $f(Tx)=T'f(x)$.
@@ -116,7 +116,7 @@ For an image classifier, moving an object should often not change its class. For
 
 In physics, a scalar energy may stay the same after rotating a system, while a vector force rotates along with it. This is a helpful way to understand the difference. Whether a transformation is a symmetry depends on the system.
 
-Stride-one convolution on an infinite or periodic grid is translation equivariant. Boundaries and pooling can change this property. I test the periodic case in the notebook.
+Stride-one convolution on an infinite or periodic grid is translation equivariant. Boundaries and pooling can change this property. The notebook tests the periodic case.
 
 ## 6. Autoencoders and latent representations
 
@@ -128,13 +128,13 @@ $$
 
 The encoder creates a representation $z$ and the decoder tries to reconstruct the input. A denoising autoencoder tries to reconstruct a clean input from a corrupted version.
 
-For a VAE, we learn a distribution of latent values instead of only one fixed code, for example
+A VAE learns a distribution of latent values instead of one fixed code, for example
 
 $$
 q_\phi(z\mid x)=\mathcal N(\mu_\phi(x),\mathrm{diag}(\sigma_\phi^2(x))).
 $$
 
-We can sample using $z=\mu+\sigma\odot\epsilon$ with $\epsilon\sim\mathcal N(0,I)$. See [lecture 3](03-generative-ai.md#3-variational-autoencoders-vae) for the loss.
+Sampling uses $z=\mu+\sigma\odot\epsilon$ with $\epsilon\sim\mathcal N(0,I)$. See [lecture 3](03-generative-ai.md#3-variational-autoencoders-vae) for the loss.
 
 VQ-VAE instead uses a codebook of discrete vectors. Choose the closest one:
 
@@ -146,7 +146,7 @@ The decoder reconstructs using this code. Training needs a way to handle the non
 
 ## 7. Self-supervised learning
 
-Instead of manually labeling everything, we can define a learning task from the data itself, such as predicting a missing region or comparing two views of the same sample.
+Self-supervised learning creates a task from the data itself, such as predicting a missing region or comparing two views of the same sample. It does not require manual labels for that task.
 
 If both representations always become the same constant, they contain no useful information. This is called collapse.
 
@@ -174,7 +174,7 @@ $$
 z_{t+1}=g_\theta(z_t,a_t),
 $$
 
-where $z_t$ is the state and $a_t$ is an action or external forcing. In our drought project, I could think about changing soil-water storage under rainfall and evapotranspiration. This is an idea for our project, not something demonstrated in the lecture. A useful world model needs more than good short-term prediction; physical consistency and longer-term stability matter.
+where $z_t$ is the state and $a_t$ is an action or external forcing. A possible application is modelling soil-water storage as rainfall and evapotranspiration change. This is a project idea, not a demonstrated result from the lecture. A useful world model needs more than good short-term prediction; physical consistency and longer-term stability matter.
 
 The deck also discussed molecular generation. That topic is not covered in detail here.
 
@@ -182,6 +182,6 @@ The deck also discussed molecular generation. That topic is not covered in detai
 
 [Notebook 02](../notebooks/02-vision-foundations.ipynb)
 
-I use synthetic shapes to understand kernels, check periodic translation equivariance, normalize a small array, compare gradient calculations and calculate a toy contrastive loss. No CNN is trained. For my atmospheric research, a useful next test would be comparing convolution-based derivatives against numerical derivatives with the correct grid spacing and units.
+Synthetic shapes illustrate local filters, periodic translation equivariance, normalization, gradients and a toy contrastive loss. No CNN is trained. For atmospheric fields, a useful test is to compare convolution-based derivatives against numerical derivatives with the correct grid spacing and units.
 
 **Lecture reference:** Anirban Ray, *Deep Learning for Computer Vision*, ANAIS 2026, 28 December 2026. Further reading: [CS231n](https://cs231n.stanford.edu/2021/), [Understanding Deep Learning](https://udlbook.github.io/udlbook/) and [primary papers](../../references/README.md).

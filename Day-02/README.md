@@ -12,4 +12,4 @@
 | --- | --- | --- |
 | The Crooked Scanner — Aritra Ambudh Dutta; Autoencoders and Variational Autoencoders — Megh Jesalpura | [Read](lab-notes/01-cnn-ae-vae.md) | [Notebook](notebooks/04-cnn-ae-vae-lab.ipynb) · [Open in Colab](https://colab.research.google.com/github/nabinpandey16/ANAIS-2026-Learning-Journey/blob/main/Day-02/notebooks/04-cnn-ae-vae-lab.ipynb) |
 
-I use examples from physics, research and other fields wherever they help explain the topic. The notebooks use small artificial datasets so anyone can run them without downloading research data.
+Examples from physics, research and other fields wherever they fit the topic. The notebooks use small artificial datasets and require no research data downloads.
