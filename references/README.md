@@ -21,6 +21,11 @@ Some resources for exploring the topics covered in ANAIS 2026 in more depth.
 - Acharya, Pant and Gyawali (2015), *Deep learning based large scale handwritten Devanagari character recognition*, SKIMA. [DHCD dataset](https://archive.ics.uci.edu/dataset/389/devanagari+handwritten+character+dataset).
 - Tuggener et al. (2023), [Efficient Rotation Invariance in Deep Neural Networks through Artificial Mental Rotation](https://arxiv.org/abs/2311.08525).
 
+## Day 3 lectures (30 December 2026)
+
+- Michael Bronstein — Geometric Deep Learning (Sessions 1 and 2).
+- [Geometric deep learning notes and references](../Day-03/lecture-notes/01-02-geometric-deep-learning.md).
+
 ## Foundations
 - Deisenroth, Faisal and Ong (2020), [Mathematics for Machine Learning](https://mml-book.github.io/).
 - Prince (2023), [Understanding Deep Learning](https://udlbook.github.io/udlbook/).

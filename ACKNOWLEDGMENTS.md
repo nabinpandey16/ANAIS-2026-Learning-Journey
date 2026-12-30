@@ -18,6 +18,10 @@ Thanks also to the creators of Stanford CS231n and NYU Deep Learning, resources 
 - Aritra Ambudh Dutta — Convolutional Neural Networks: The Crooked Scanner.
 - Megh Jesalpura — Autoencoders and Variational Autoencoders.
 
+## Day 3 (30 December 2026)
+
+- Michael Bronstein — Geometric Deep Learning (Sessions 1 and 2).
+
 These are my independent study notes, not official ANAIS course materials. I used ChatGPT to help organize the notes and develop Python examples.
 
 — Nabin Pandey

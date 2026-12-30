@@ -12,6 +12,7 @@ I'm interested in how the mathematics of AI can be used in physics, atmospheric 
 | --- | --- | --- | --- |
 | 01 | 28 Dec 2026 | Mathematics of ML, computer vision, generative AI and governance | [Day 1](Day-01/README.md) |
 | 02 | 29 Dec 2026 | Tensor computing for machine learning, LLM alignment, LLM interpretability, CNN and autoencoder labs | [Day 2](Day-02/README.md) |
+| 03 | 30 Dec 2026 | Geometric deep learning, symmetry, graphs, diffusion and Fourier methods | [Day 3](Day-03/README.md) |
 
 I'll add more as the school continues.
 
