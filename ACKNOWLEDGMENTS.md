@@ -21,6 +21,7 @@ Thanks also to the creators of Stanford CS231n and NYU Deep Learning, resources 
 ## Day 3 (30 December 2026)
 
 - Michael Bronstein — Geometric Deep Learning (Sessions 1 and 2).
+- Iolo Jones — Diffusion Geometry (Session 3).
 
 These are my independent study notes, not official ANAIS course materials. I used ChatGPT to help organize the notes and develop Python examples.
 

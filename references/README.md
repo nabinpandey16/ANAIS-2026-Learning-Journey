@@ -25,6 +25,8 @@ Some resources for exploring the topics covered in ANAIS 2026 in more depth.
 
 - Michael Bronstein — Geometric Deep Learning (Sessions 1 and 2).
 - [Geometric deep learning notes and references](../Day-03/lecture-notes/01-02-geometric-deep-learning.md).
+- Iolo Jones — Diffusion Geometry: Finding and Using the Structure of Data (Session 3).
+- [Diffusion geometry notes and references](../Day-03/lecture-notes/03-diffusion-geometry.md).
 
 ## Foundations
 - Deisenroth, Faisal and Ong (2020), [Mathematics for Machine Learning](https://mml-book.github.io/).
