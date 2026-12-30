@@ -28,6 +28,11 @@ Some resources for exploring the topics covered in ANAIS 2026 in more depth.
 - Iolo Jones — Diffusion Geometry: Finding and Using the Structure of Data (Session 3).
 - [Diffusion geometry notes and references](../Day-03/lecture-notes/03-diffusion-geometry.md).
 
+## Day 3 lab
+
+- Francesco Ruscio and Manuel Lecha — GNN Tutorial.
+- [Graph neural networks notes](../Day-03/lab-notes/01-gnn.md) and [notebook with further reading](../Day-03/notebooks/04-gnn-lab.ipynb).
+
 ## Foundations
 - Deisenroth, Faisal and Ong (2020), [Mathematics for Machine Learning](https://mml-book.github.io/).
 - Prince (2023), [Understanding Deep Learning](https://udlbook.github.io/udlbook/).

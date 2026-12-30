@@ -22,6 +22,7 @@ Thanks also to the creators of Stanford CS231n and NYU Deep Learning, resources 
 
 - Michael Bronstein — Geometric Deep Learning (Sessions 1 and 2).
 - Iolo Jones — Diffusion Geometry (Session 3).
+- Francesco Ruscio and Manuel Lecha — Graph Neural Networks lab.
 
 These are my independent study notes, not official ANAIS course materials. I used ChatGPT to help organize the notes and develop Python examples.
 
