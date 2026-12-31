@@ -3,5 +3,8 @@
 | Lecture | Notes | Notebook |
 | --- | --- | --- |
 | Graph Foundation Models through the Lens of Symmetries (Session 1) — İsmail İlkan Ceylan | [Read](lecture-notes/01-graph-foundation-models.md) | [Notebook](notebooks/01-graph-foundation-models.ipynb) · [Open in Colab](https://colab.research.google.com/github/nabinpandey16/ANAIS-2026-Learning-Journey/blob/main/Day-04/notebooks/01-graph-foundation-models.ipynb) |
+| Graph Foundation Models through the Lens of Priors (Session 2) — Louis Tichelman | [Read](lecture-notes/02-graph-foundation-models-priors.md) | — |
 
 Node, feature and label symmetries, knowledge graphs, ULTRA, MOTIF and Flock. The notebook is a separate example of graph message passing using artificial atmospheric moisture and wind data.
+
+Session 2 covers Bayesian inference, PFNs, synthetic priors, TabPFN, GraphPFN, Wander and RelAgent.

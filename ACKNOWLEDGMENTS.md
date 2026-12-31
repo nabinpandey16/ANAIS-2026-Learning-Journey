@@ -24,6 +24,11 @@ Thanks also to the creators of Stanford CS231n and NYU Deep Learning, resources 
 - Iolo Jones — Diffusion Geometry (Session 3).
 - Francesco Ruscio and Manuel Lecha — Graph Neural Networks lab.
 
+## Day 4 (31 December 2026)
+
+- İsmail İlkan Ceylan — Graph Foundation Models through the Lens of Equivariance.
+- Louis Tichelman — Graph Foundation Models through the Lens of Priors.
+
 These are my independent study notes, not official ANAIS course materials. I used ChatGPT to help organize the notes and develop Python examples.
 
 — Nabin Pandey
