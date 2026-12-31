@@ -46,11 +46,11 @@ $$
 
 Here $h_i^{(l)}$ is the representation of node $i$ at layer $l$ and $N(i)$ is its neighborhood. Sum and mean are simple ways to combine the messages without depending on their order.
 
-For example, if three neighboring grid cells have PWV values of 20, 30 and 40 mm, their mean is 30 mm. The order of these values has no effect on the mean.
+A simple example: if three neighboring nodes have values of 20, 30 and 40, their mean is 30. Changing the order does not change the mean.
 
 ### Invariance and equivariance
 
-A graph-level prediction, such as the mean PWV, should not depend on the numbering of the nodes. A node-level prediction should move with the corresponding node after reordering.
+A graph-level prediction, such as the mean, should not depend on the numbering of the nodes. A node-level prediction should move with the corresponding node after reordering.
 
 Let $P_N$ be a node permutation matrix. For a graph with adjacency $A$ and features $X$,
 
@@ -66,9 +66,9 @@ $$
 
 is equivariance of a node-level output.
 
-Example: predictions arranged as [25, 30, 20] for Palpa, Pokhara and Kathmandu become [20, 25, 30] when the order is Kathmandu, Palpa and Pokhara. The three physical values do not change. Their average remains 25 mm.
+For example, consider three temperature predictions of 25, 30 and 20 °C for Palpa, Pokhara and Kathmandu. If I put Kathmandu first, followed by Palpa and Pokhara, the predictions become [20, 25, 30]. The values still belong to the same places and their average remains 25 °C.
 
-A typical GNN has a fixed feature input dimension and a fixed output head. A model trained with three meteorological variables may not directly accept five, and a classifier trained with two labels may not support a third label without changes.
+A typical GNN expects a fixed number of input features and output labels. A model trained with three meteorological variables may not directly accept five, and a classifier trained with two labels may not support a third label without changes.
 
 ## 3. Triple symmetry GNNs (slides 29–53)
 
@@ -146,7 +146,7 @@ MOTIF extends relation interactions to higher-order patterns. A motif is a parti
 
 The lecture illustrates how a three-relation path can distinguish relations that the pairwise meta-graph of ULTRA cannot. Longer paths and wider star patterns can distinguish more types of graph structures. This is what the lecture calls an expressiveness hierarchy. It does not guarantee better accuracy on every dataset.
 
-A possible environmental example is a graph of low rainfall, soil water availability, temperature and vegetation water stress. Their joint relation patterns may contain more information than separate pairwise connections. A knowledge graph could store these relationships, but an inferred link alone is not proof of causation.
+As an additional example, a knowledge graph could connect materials, crystal structures and physical properties. Looking at several relations together might be more useful than looking at each pair separately.
 
 ## 7. Flock and random walks (slides 80–85)
 
@@ -171,7 +171,7 @@ Flock uses walks to explore the structure of a knowledge graph; it is not simula
 
 ## 8. Additional practical: moisture transport with a GNN
 
-The companion notebook uses synthetic PWV and horizontal winds on a 5 × 5 periodic grid. No ERA5 data are used. Each grid cell is a node with three features: PWV (mm), $u$ (m/s) and $v$ (m/s).
+For this separate practical, I use synthetic precipitable water vapor (PWV) and horizontal winds on a 5 × 5 periodic grid. No ERA5 data are used. Each grid cell is a node with three features: PWV (mm), $u$ (m/s) and $v$ (m/s).
 
 A simple finite-volume style calculation moves moisture from each node to its neighbors in the wind direction. The edge fraction is
 
@@ -205,13 +205,13 @@ The GNN does not conserve moisture exactly. The average absolute change in domai
 
 ### Possible extension to ERA5
 
-A real moisture flux problem needs more than one horizontal wind per column. Specific humidity and winds vary with pressure level. A pressure-weighted vertically integrated flux is approximately
+For a real atmospheric problem, specific humidity and wind vary with height. In pressure coordinates, the vertically integrated horizontal moisture flux is
 
 $$
 \mathbf{Q}=\frac{1}{g}\int_{p_{\mathrm{top}}}^{p_s}q\mathbf{V}\,dp,
 $$
 
-with units of kg m$^{-1}$ s$^{-1}$. The limits and terrain masking matter over the Himalayas. Flux convergence is $-\nabla\cdot\mathbf{Q}$. Precipitation, evaporation, changes in storage and boundary transports also matter.
+Here $q$ is specific humidity, $\mathbf{V}$ is horizontal wind, $g$ is gravitational acceleration, $p_s$ is surface pressure and $p_{\mathrm{top}}$ is the upper pressure limit. The units are kg m$^{-1}$ s$^{-1}$. The integration limits and terrain masking matter over the Himalayas. Flux convergence is $-\nabla\cdot\mathbf{Q}$. Precipitation, evaporation, changes in storage and boundary transports also matter.
 
 A future GNN experiment could use ERA5 grid locations as nodes, meteorological quantities as features, and distance plus direction-dependent flux as edge attributes. Chronological held-out weather periods, a persistence baseline and a physically based numerical baseline would be needed. The synthetic notebook is only a learning example.
 

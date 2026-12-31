@@ -13,7 +13,7 @@ There are three main challenges:
 
 - **Discrete structure:** an edge either exists or does not exist. In a simple graph, the adjacency matrix contains 0s and 1s.
 - **Validity:** the generated graph must follow certain rules. A tree cannot contain a cycle, and a molecular bond must respect the valence of the atoms.
-- **No canonical order:** changing the numbering of the nodes does not change the underlying graph.
+- **No fixed node order:** changing the numbering of the nodes does not change the graph itself.
 
 For a permutation matrix $P$, relabeling the nodes changes the adjacency matrix $A$ to
 
@@ -133,7 +133,7 @@ $$
 \mathcal{L}=-\mathbb{E}_{\omega\sim\mathbb{Q}}\left[\sum_{t=0}^{T-1}\log p(s_{t+1}\mid s_t)+\log p(\mathrm{stop}\mid s_T)\right].
 $$
 
-The theorem presented in the lecture states that the best chain using only the current graph is the Markov projection of $\mathbb{Q}$, and its final graph distribution matches the target distribution $\tau$. It need not reproduce every detail of the original construction history. Losing information about the current graph, however, can prevent the model from learning some target distributions.
+The theorem in the lecture says that the best chain that uses only the current graph is the Markov projection of $\mathbb{Q}$. In simple terms, it learns transitions from the current graph without keeping the full history. Under the theorem's assumptions, its final graphs follow the target distribution $\tau$. It does not have to reproduce every original construction path. If some information about the current graph is lost, the model may not learn the correct target distribution.
 
 ## 5. Learning from final graphs only (slides 26–30)
 
@@ -144,7 +144,7 @@ The lecture proposes two principles:
 1. Shortest paths, because shorter training paths lead to shorter generation paths on average under the stated result.
 2. Maximum entropy among shortest paths, so that one construction order is not preferred over another.
 
-For example, suppose a graph has three target edges. Starting with those nodes and no edges, the edges can be added in $3!=6$ different orders. Each order has probability $1/6$ when sampled uniformly.
+As a simple example, suppose a graph has three target edges. Starting with those nodes and no edges, the edges can be added in $3!=6$ different orders. Each order has probability $1/6$ when sampled uniformly.
 
 More generally, for $m$ distinct edges and unrestricted edge addition, there are $m!$ shortest construction orders, with entropy
 
@@ -171,7 +171,7 @@ On the QM9 benchmark in slide 32, Kill Matching reports 100% validity, 96.5% uni
 
 The motif-based version also allows groups of atoms to be generated together instead of adding one atom at a time. The lecture shows an example of 12 atom steps reduced to three motif steps.
 
-These are reported experimental results, not a guarantee that one model is better on every dataset or graph problem.
+These are the results reported in the lecture, not my own experiments. They do not show that Kill Matching is always better for every graph problem.
 
 Another application is the maximum independent set problem. The objective is to select as many nodes as possible without selecting two adjacent nodes. For a five-node path, selecting nodes 1, 3 and 5 gives a maximum independent set. Masking adjacent nodes keeps the set valid, but validity alone does not guarantee the largest possible set. The lecture uses DIFUSCO as a denoising baseline.
 

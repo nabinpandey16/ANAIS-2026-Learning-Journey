@@ -35,15 +35,15 @@ For a sequence of length $L$, the chain rule of probability gives
 
 $$
 p_\theta(x_1,\ldots,x_L)
-=\prod_{i=1}^{L}p_\theta(x_i\mid x_{<i}).
+=\prod_{i=1}^{L}p_\theta(x_i\mid x_{1:i-1}).
 $$
 
-For example, after the words "the cell divides", the model gives probabilities for the next possible token.
+Here $x_{1:i-1}$ means all the tokens before token $i$. For example, after the words "the cell divides", the model gives probabilities for the next possible token.
 
 If $\ell_v$ is the logit for token $v$, the softmax converts the logits to probabilities:
 
 $$
-p_\theta(v\mid x_{<i})=
+p_\theta(v\mid x_{1:i-1})=
 \frac{e^{\ell_v}}{\sum_{u\in V}e^{\ell_u}},
 $$
 
@@ -52,7 +52,7 @@ where $V$ is the vocabulary. The probabilities sum to 1.
 The training loss is the negative log-likelihood (cross-entropy):
 
 $$
-\mathcal{L}=-\sum_{i=1}^{L}\log p_\theta(x_i\mid x_{<i}).
+\mathcal{L}=-\sum_{i=1}^{L}\log p_\theta(x_i\mid x_{1:i-1}).
 $$
 
 If the model gives probability 0.8 to the correct token, its loss is $-\log 0.8\approx0.223$ nats. If the probability is 0.1, the loss becomes 2.303 nats. A wrong prediction made with high confidence gets a much larger penalty.
@@ -61,7 +61,7 @@ For the expected conditional cross-entropy, the gradient with respect to a logit
 
 $$
 \frac{\partial \mathcal{L}}{\partial \ell_v}
-=p_\theta(v\mid x_{<i})-p_{\mathrm{data}}(v\mid x_{<i}).
+=p_\theta(v\mid x_{1:i-1})-p_{\mathrm{data}}(v\mid x_{1:i-1}).
 $$
 
 This pushes the model probabilities towards the data probabilities.
@@ -130,16 +130,12 @@ $$
 Evaluating this integral is usually difficult. Instead, the VAE maximizes the evidence lower bound (ELBO):
 
 $$
-\log p_\theta(x)\geq
-\underbrace{\mathbb{E}_{z\sim q_\phi(z\mid x)}
-[\log p_\theta(x\mid z)]}_{\text{reconstruction}}
--
-\underbrace{\mathrm{KL}(q_\phi(z\mid x)\Vert p(z))}_{\text{latent regularization}}.
+\log p_\theta(x)\geq \mathbb{E}_{z\sim q_\phi(z\mid x)}[\log p_\theta(x\mid z)]-\mathrm{KL}(q_\phi(z\mid x)\Vert p(z)).
 $$
 
-The reconstruction term encourages the decoder to recover useful details. The KL term encourages the latent distribution to stay close to the prior. The gap between the log-likelihood and the ELBO is the KL divergence between the approximate posterior and the true posterior.
+The reconstruction term encourages the decoder to recover useful details. The KL term encourages the latent distribution to stay close to the prior. KL divergence is a measure of how different two probability distributions are. The gap between the log-likelihood and the ELBO is the KL divergence between the approximate posterior and the true posterior.
 
-A narrow bottleneck can prevent an autoencoder from simply copying its input. A circle, for example, has two Cartesian coordinates but only one intrinsic degree of freedom. A latent code can represent the angular position, though a single continuous real coordinate cannot cover a circle globally without a cut. The VAE KL term also controls information in the latent code, not just the number of latent dimensions.
+A narrow bottleneck can prevent an autoencoder from simply copying its input. A circle, for example, has two Cartesian coordinates but only one intrinsic degree of freedom. A latent code can represent the angular position, although the angle wraps around at $2\pi$. The VAE KL term also controls information in the latent code, not just the number of latent dimensions.
 
 For generation, sample $z$ from the Gaussian prior and then sample $x$ from the decoder. VAEs are useful for compression and generation, but a simple reconstruction loss can produce blurry images.
 
@@ -157,7 +153,7 @@ The probability in a small interval must be preserved by this change of coordina
 In one dimension,
 
 $$
-p_\theta(x)=\frac{p_0(\epsilon)}{|G_\theta'(\epsilon)|}.
+p_\theta(x)=\frac{p_0(\epsilon)}{\lvert G_\theta'(\epsilon)\rvert}.
 $$
 
 Example: if $x=2\epsilon$, then $dx=2d\epsilon$ and $p_\theta(x)=p_0(x/2)/2$. The probability density is halved at corresponding points.
@@ -171,7 +167,7 @@ $$
 The determinant gives the local change in volume:
 
 $$
-\log p_\theta(x)=\log p_0(\epsilon)-\log|\det J|.
+\log p_\theta(x)=\log p_0(\epsilon)-\log\lvert\det J\rvert.
 $$
 
 This connects with the Jacobians used in change of variables in multivariable calculus.
@@ -190,7 +186,7 @@ $$
 The symbol $\odot$ means element-wise multiplication. One part stays unchanged while the other part is scaled and shifted. Since $y_a=x_a$, the inverse can be calculated directly. The log-determinant is the sum of the scale outputs:
 
 $$
-\log|\det J|=\sum_j s_j(x_a).
+\log\lvert\det J\rvert=\sum_j s_j(x_a).
 $$
 
 Autoregressive flows use the earlier coordinates to transform each coordinate, giving a triangular Jacobian. Depending on the direction of the transformation, sampling or density evaluation can be sequential.
@@ -205,7 +201,7 @@ $$
 \frac{dx_t}{dt}=v_\theta(t,x_t),\qquad 0\leq t\leq 1.
 $$
 
-Here $t=0$ is noise and $t=1$ is data. This is an ordinary differential equation (ODE). Its smooth, uniquely solvable flow can be inverted by integrating backwards.
+Here $t=0$ is noise and $t=1$ is data. This is an ordinary differential equation (ODE). If the flow has a unique solution, we can reverse it by integrating backwards.
 
 The continuous change-of-variables formula along a trajectory is
 
@@ -229,7 +225,7 @@ $$
 \mathrm{tr}(J)=\mathbb{E}[\xi^TJ\xi].
 $$
 
-This avoids forming the full Jacobian explicitly. The formula gives the exact likelihood in theory; numerical integration and trace estimation introduce error.
+This gives a way to estimate the trace without calculating the whole Jacobian matrix. The formula gives the exact likelihood in theory; numerical integration and trace estimation introduce error.
 
 The main problem is speed: likelihood training needs ODE integration and differentiation through the solver. Flow matching avoids solving the learned ODE during ordinary training.
 
@@ -276,7 +272,7 @@ $$
 x_t=\alpha_t\hat{x}_1+\sigma_t\hat{x}_0.
 $$
 
-At nondegenerate intermediate times, these equations connect the four targets. They describe the same conditional information at the ideal optimum, although different losses and schedules can affect training in practice.
+At intermediate times where the conversions are well defined, these equations connect the four targets. Ideally they express the same information about the noisy sample, but training can behave differently depending on the loss and noise schedule.
 
 ### Flow matching loss
 
@@ -297,7 +293,7 @@ A network can learn the velocity using regression:
 $$
 \mathcal{L}=
 \mathbb{E}_{t,x_0,x_1}
-\left[\|v_\theta(t,x_t)-(x_1-x_0)\|^2\right].
+\left[\lVert v_\theta(t,x_t)-(x_1-x_0)\rVert^2\right].
 $$
 
 The training pairs are made directly from noise, data and a random time $t$. No ODE solver is needed to calculate these training targets.
@@ -406,7 +402,7 @@ A diffusion transformer (DiT) learns flow matching in the compressed space. Give
 
 $$
 \mathcal{L}=\mathbb{E}\left[
-\|v_\theta(t,z_t,c)-(z_1-z_0)\|^2
+\lVert v_\theta(t,z_t,c)-(z_1-z_0)\rVert^2
 \right].
 $$
 
@@ -474,7 +470,7 @@ $$
 
 This is a Gaussian with variance $k_BT/k$. Synthetic training data could be drawn directly from this distribution and a flow or an energy-based model fitted to them. Compare the generated histogram, mean, variance and tails with the known Gaussian and a simple fitted normal distribution, using a separate test sample.
 
-The harmonic oscillator is useful because the exact answer is known. A claim about more complicated physical systems would need a separate test. This example is an additional idea, not an experiment performed during the session.
+I find the harmonic oscillator a useful starting point because the exact distribution is known. A claim about more complicated physical systems would need a separate test. This example is an additional idea, not an experiment performed during the session.
 
 ## Source
 

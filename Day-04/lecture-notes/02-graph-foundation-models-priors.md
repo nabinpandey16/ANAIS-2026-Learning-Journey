@@ -63,7 +63,7 @@ $$
 \hat y=\mathbb{E}[Y\mid T_{\mathrm{obs}}].
 $$
 
-For a numerical target the posterior mean minimizes expected squared error. For classification, the class with the largest posterior probability minimizes expected zero-one classification error.
+For a numerical target the posterior mean minimizes expected squared error. For classification, choosing the class with the highest posterior probability minimizes the expected error when every wrong prediction counts as one error.
 
 The expectation values in statistical mechanics and quantum mechanics also involve probability-weighted outcomes. The probability distributions used in these subjects have different interpretations, but the averaging idea is similar.
 
@@ -102,7 +102,7 @@ $$
 [\log q_\theta(y\mid x,D_{\mathrm{obs}})].
 $$
 
-The expectation is over training tasks sampled from the prior and their hidden targets. After pretraining, the model can make a prediction on a new dataset through a forward pass. This is a form of amortized inference: much of the computational cost is paid during pretraining.
+The expectation is over training tasks sampled from the prior and their hidden targets. After pretraining, the model can make a prediction on a new dataset through a forward pass. Most of the expensive learning happens during pretraining, so predictions on new datasets can be quicker. This is called amortized inference.
 
 The Bayesian prediction is relative to the assumed prior. If a model only sees linear functions during pretraining, it may approximate a small part of a sine curve, but it has little reason to learn periodicity. A wide and useful prior is important.
 
@@ -118,7 +118,7 @@ $$
 
 Here $\mathrm{Pa}_i$ is the set of direct parents of variable $X_i$ and $\epsilon_i$ is external noise.
 
-A small physics example is the time period of a pendulum:
+As an extra physics example, consider the time period of a pendulum:
 
 $$
 T=2\pi\sqrt{\frac{L}{g}}+\epsilon_T.
@@ -145,7 +145,7 @@ $$
 \Pr(A_{ij}=1\mid z_i,z_j)=B_{z_i z_j}.
 $$
 
-$z_i$ is the group of node $i$ and $B$ is the matrix of connection probabilities. A larger within-group probability gives homophilous communities. Larger between-group probabilities can give heterophily. A preferential-attachment process can also generate networks with nodes of very different degrees.
+$z_i$ is the group of node $i$ and $B$ is the matrix of connection probabilities. If the groups also represent the node labels, a higher within-group probability tends to give homophily (similar nodes connect). Higher between-group probabilities can give heterophily. A preferential-attachment process can also generate networks with nodes of very different degrees.
 
 The lecture discusses GraphPFN and NodePFN as examples of synthetic graph priors. SCMs can generate feature-label relationships while graph generators create varied structures. The lecture also notes that synthetic priors for knowledge graph foundation models are an open direction.
 
@@ -155,7 +155,7 @@ A synthetic prior can encode useful assumptions, but it does not establish the c
 
 TabPFN is a prior-data fitted network for tabular prediction. The original TabPFN was pretrained entirely on synthetic datasets. The lecture discusses the architecture of TabPFN v2.
 
-A naive MLP has a fixed input size. For example, if it takes four features, it cannot directly receive seven features. A tabular foundation model needs to process datasets with varying numbers of features and observations.
+A basic multilayer perceptron (MLP) has a fixed input size. For example, if it takes four features, it cannot directly receive seven features. A tabular foundation model needs to process datasets with varying numbers of features and observations.
 
 TabPFN uses attention to process representations of the table. The lecture emphasizes attention across features and in-context attention across observations.
 
@@ -195,7 +195,7 @@ Scores of 2, 1 and 0 give weights of approximately 66.5%, 24.5% and 9.0%. A smal
 
 Softmax has a similar mathematical form to the Boltzmann distribution $p_i=e^{-E_i/(k_BT)}/Z$ in statistical mechanics. Attention scores are learned numbers, not physical energies.
 
-A possible application is prediction of material properties from a small table of composition, temperature and measured properties. A test could hold out an entire material family, compare against linear regression and a tree-based model, and calculate MAE and RMSE for a numerical target. The held-out family should not be used for tuning.
+One possible example outside the lecture is predicting material properties from a small table of composition, temperature and measurements. A test could hold out an entire material family, compare against linear regression and a tree-based model, and calculate MAE and RMSE for a numerical target. The held-out family should not be used for tuning.
 
 ## 6. GraphPFN (slides 60–66)
 
@@ -242,7 +242,7 @@ $$
 
 The probability of selecting any particular neighbor is $1/d_i$. The walk can be recorded as a sequence that describes the visited nodes, edges or relations.
 
-A model may benefit from sharing useful patterns across tasks (positive transfer). Unrelated tasks can also hurt performance (negative transfer), so joint training needs separate evaluation for each task.
+Learning several tasks together can help when the tasks share useful patterns (positive transfer). It can also hurt when the patterns are different (negative transfer), so each task needs to be tested separately.
 
 The lecture shows generalist performance, combining capabilities and adaptation during inference. More or longer walks can help reach useful evidence that short local walks miss. This is a change in information gathering, not necessarily a change in model weights.
 
@@ -294,7 +294,9 @@ An important issue is data leakage. In a churn prediction task, purchases after 
 
 The lecture focuses on how to use a prior and a suitable architecture together. A large amount of synthetic data is useful only if the data-generating assumptions cover enough of the problems encountered later.
 
-## Practical notebooks
+## Additional practical notebooks
+
+These are my own small learning examples based on the lecture ideas, not reproductions of the full lecture models.
 
 - [Mini PFN](../notebooks/02a-mini-pfn.ipynb) — synthetic pendulum data, Bayesian prediction and a small fixed-context MLP. [Open in Colab](https://colab.research.google.com/github/nabinpandey16/ANAIS-2026-Learning-Journey/blob/main/Day-04/notebooks/02a-mini-pfn.ipynb).
 - [Graph priors and relational data](../notebooks/02b-graph-priors-and-relational-data.ipynb) — synthetic graphs, random walks, link prediction and a small relational feature search. [Open in Colab](https://colab.research.google.com/github/nabinpandey16/ANAIS-2026-Learning-Journey/blob/main/Day-04/notebooks/02b-graph-priors-and-relational-data.ipynb).
