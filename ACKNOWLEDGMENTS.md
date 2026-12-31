@@ -28,6 +28,7 @@ Thanks also to the creators of Stanford CS231n and NYU Deep Learning, resources 
 
 - İsmail İlkan Ceylan — Graph Foundation Models through the Lens of Equivariance.
 - Louis Tichelman — Graph Foundation Models through the Lens of Priors.
+- Kacper Wyrwal — Discrete Methods for Graph Generation.
 
 These are my independent study notes, not official ANAIS course materials. I used ChatGPT to help organize the notes and develop Python examples.
 
