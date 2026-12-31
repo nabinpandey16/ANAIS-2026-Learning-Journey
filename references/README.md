@@ -33,6 +33,11 @@ Some resources for exploring the topics covered in ANAIS 2026 in more depth.
 - Francesco Ruscio and Manuel Lecha — GNN Tutorial.
 - [Graph neural networks notes](../Day-03/lab-notes/01-gnn.md) and [notebook with further reading](../Day-03/notebooks/04-gnn-lab.ipynb).
 
+## Day 4 lectures (31 December 2026)
+
+- İsmail İlkan Ceylan — Graph Foundation Models through the Lens of Symmetries (Session 1).
+- [Graph foundation model notes](../Day-04/lecture-notes/01-graph-foundation-models.md) and [synthetic atmospheric GNN notebook](../Day-04/notebooks/01-graph-foundation-models.ipynb).
+
 ## Foundations
 - Deisenroth, Faisal and Ong (2020), [Mathematics for Machine Learning](https://mml-book.github.io/).
 - Prince (2023), [Understanding Deep Learning](https://udlbook.github.io/udlbook/).
