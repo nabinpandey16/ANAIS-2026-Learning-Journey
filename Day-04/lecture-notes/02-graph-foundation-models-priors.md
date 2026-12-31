@@ -293,3 +293,8 @@ An important issue is data leakage. In a churn prediction task, purchases after 
 - Random walks and agents offer ways to adapt the information used for prediction.
 
 The lecture focuses on how to use a prior and a suitable architecture together. A large amount of synthetic data is useful only if the data-generating assumptions cover enough of the problems encountered later.
+
+## Practical notebooks
+
+- [Mini PFN](../notebooks/02a-mini-pfn.ipynb) — synthetic pendulum data, Bayesian prediction and a small fixed-context MLP. [Open in Colab](https://colab.research.google.com/github/nabinpandey16/ANAIS-2026-Learning-Journey/blob/main/Day-04/notebooks/02a-mini-pfn.ipynb).
+- [Graph priors and relational data](../notebooks/02b-graph-priors-and-relational-data.ipynb) — synthetic graphs, random walks, link prediction and a small relational feature search. [Open in Colab](https://colab.research.google.com/github/nabinpandey16/ANAIS-2026-Learning-Journey/blob/main/Day-04/notebooks/02b-graph-priors-and-relational-data.ipynb).
