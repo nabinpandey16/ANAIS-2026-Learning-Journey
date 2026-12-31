@@ -38,6 +38,9 @@ Some resources for exploring the topics covered in ANAIS 2026 in more depth.
 - İsmail İlkan Ceylan — Graph Foundation Models through the Lens of Symmetries (Session 1).
 - [Graph foundation model notes](../Day-04/lecture-notes/01-graph-foundation-models.md) and [synthetic atmospheric GNN notebook](../Day-04/notebooks/01-graph-foundation-models.ipynb).
 
+- Alexander Tong — Generative Modeling (Session 4), based on slides by Antonio Franca.
+- [Generative modeling notes](../Day-04/lecture-notes/04-generative-modeling.md).
+
 ## Foundations
 - Deisenroth, Faisal and Ong (2020), [Mathematics for Machine Learning](https://mml-book.github.io/).
 - Prince (2023), [Understanding Deep Learning](https://udlbook.github.io/udlbook/).
