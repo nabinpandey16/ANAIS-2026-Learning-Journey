@@ -88,10 +88,10 @@ where $N_a$ is the number of times action $a$ has been tried.
 A measure of how much is lost by repeatedly selecting worse actions is expected cumulative regret:
 
 $$
-\mathrm{Regret}(T)=T\mu^*-\sum_{t=1}^{T}\mathbb{E}[R_t]
+\mathrm{Regret}(T)=T\mu^{\ast}-\sum_{t=1}^{T}\mathbb{E}[R_t]
 $$
 
-Here $\mu^*$ is the largest true mean reward of any arm. Good exploration tries to reduce regret over time.
+Here $\mu^{\ast}$ is the largest true mean reward of any arm. Good exploration tries to reduce regret over time.
 
 A simple exploration method is **epsilon-greedy**, where the agent selects a greedy action with probability $1-\epsilon$ and samples a random available action with probability $\epsilon$. The random choice may also select the best action. Epsilon can decrease during training when estimates improve, though changing environments may still require exploration.
 
@@ -239,7 +239,7 @@ $$
 The optimal action-value satisfies
 
 $$
-Q^*(s,a)=\mathbb{E}[R_{t+1}+\gamma\max_{a'}Q^*(S_{t+1},a')\mid S_t=s,A_t=a].
+Q^{\ast}(s,a)=\mathbb{E}[R_{t+1}+\gamma\max_{a'}Q^{\ast}(S_{t+1},a')\mid S_t=s,A_t=a].
 $$
 
 The maximum selects the best possible action in the next state. This is the equation behind Q-learning. A policy that always selects the action with the largest optimal Q-value is optimal for the MDP.
