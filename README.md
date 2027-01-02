@@ -15,7 +15,7 @@ I'm interested in how the mathematics of AI can be used in physics, atmospheric 
 | 03 | 30 Dec 2026 | Geometric deep learning, symmetry, graphs, Fourier methods, diffusion geometry and GNN lab | [Day 3](Day-03/README.md) |
 | 04 | 31 Dec 2026 | Graph foundation models, symmetries, priors, PFNs, atmospheric moisture transport example, discrete graph generation, generative modeling and GFM lab | [Day 4](Day-04/README.md) |
 | 05 | 1 Jan 2027 | Hiking day | [Day 5](Day-05/README.md) |
-| 06 | 2 Jan 2027 | Reinforcement learning | [Day 6](Day-06/README.md) |
+| 06 | 2 Jan 2027 | Reinforcement learning and world models | [Day 6](Day-06/README.md) |
 
 I'll add more as the school continues.
 
